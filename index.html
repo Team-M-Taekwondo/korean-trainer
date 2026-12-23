@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>MTEAM Korean Trainer</title>
+<meta name="description" content="Learn Taekwondo Korean commands, counting, and poomsae with Team-M Taekwondo!">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TKD Korean">
+<meta name="theme-color" content="#1d3557">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d3557'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%A5%8B%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d3557'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%A5%8B%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e63946;
+    --blue:#1d3557;
+    --blue-light:#457b9d;
+    --gold:#ffb703;
+    --gold-dark:#fb8500;
+    --cream:#fff8ec;
+    --green:#2a9d8f;
+    --purple:#7b2cbf;
+    --gray:#adb5bd;
+    --card-radius:22px;
+    --shadow:0 8px 24px rgba(29,53,87,0.18);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;min-height:100%;}
+  body{
+    font-family:'Nunito', system-ui, sans-serif;
+    background:linear-gradient(160deg, #fff8ec 0%, #ffe8cc 40%, #ffd6a5 100%);
+    color:var(--blue);
+    min-height:100vh;
+    overscroll-behavior-y:contain;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2', 'Nunito', sans-serif;}
+  button{font-family:inherit;}
+  #app{max-width:900px;margin:0 auto;padding-bottom:60px;min-height:100vh;position:relative;}
+
+  header{
+    background:linear-gradient(120deg, var(--blue) 0%, var(--blue-light) 100%);
+    color:white;
+    padding:18px 16px 14px;
+    border-radius:0 0 28px 28px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 90% -10%, rgba(255,183,3,0.35), transparent 60%);
+  }
+  header .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;}
+  header h1{margin:0;font-size:1.3rem;display:flex;align-items:center;gap:8px;letter-spacing:0.3px;}
+  header .subtitle{margin:2px 0 0;font-size:0.78rem;opacity:0.85;font-weight:600;}
+  .icon-btn{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);
+    background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);color:white;font-size:1.05rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
+    box-shadow:0 3px 10px rgba(251,133,0,0.4);
+  }
+  .icon-btn:active{transform:scale(0.92);}
+  .belt-strip{height:6px;display:flex;margin-top:12px;border-radius:6px;overflow:hidden;position:relative;z-index:1;}
+  .belt-strip span{flex:1;}
+
+  nav{
+    display:flex;
+    gap:8px;
+    padding:14px 12px 4px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:linear-gradient(180deg, #fff8ec 65%, rgba(255,248,236,0));
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav button{
+    flex:0 0 auto;
+    padding:10px 16px;
+    border-radius:999px;
+    border:2px solid transparent;
+    background:white;
+    color:var(--blue);
+    font-weight:800;
+    font-size:0.88rem;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(29,53,87,0.12);
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+    display:flex;align-items:center;gap:6px;
+    white-space:nowrap;
+  }
+  nav button.active{
+    background:var(--gold);
+    color:var(--blue);
+    border-color:var(--gold-dark);
+    transform:translateY(-2px);
+  }
+  nav button:active{transform:scale(0.96);}
+
+  main{padding:10px 16px 30px;}
+  .screen{display:none; animation:fadeIn .25s ease;}
+  .screen.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .mascot-bubble{
+    display:flex;align-items:flex-start;gap:10px;
+    background:white;border-radius:20px;box-shadow:var(--shadow);
+    padding:12px 14px;margin-bottom:16px;
+  }
+  .mascot-bubble .mascot-face{font-size:2.2rem;flex:0 0 auto;line-height:1;}
+  .mascot-bubble .mascot-text{font-size:0.88rem;font-weight:700;color:var(--blue);line-height:1.35;padding-top:4px;}
+  .mascot-bubble .mascot-name{font-size:0.68rem;color:var(--gold-dark);font-weight:800;text-transform:uppercase;letter-spacing:0.4px;display:block;margin-bottom:2px;}
+
+  .hero{text-align:center;padding:6px 10px 4px;}
+  .hero h2{margin:4px 0 2px;font-size:1.4rem;color:var(--blue);}
+  .hero p{margin:0;font-size:0.82rem;color:#777;font-weight:600;}
+
+  .menu-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0;}
+  .menu-card{
+    background:white;border-radius:var(--card-radius);padding:20px 10px;text-align:center;
+    box-shadow:var(--shadow);border:3px solid transparent;cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .menu-card:active{transform:scale(0.96);}
+  .menu-card .emoji{font-size:2.2rem;display:block;margin-bottom:6px;}
+  .menu-card h3{margin:0 0 2px;font-size:1rem;}
+  .menu-card p{margin:0;font-size:0.72rem;color:#777;font-weight:600;}
+  .menu-card.c-counting{border-color:var(--blue-light);}
+  .menu-card.c-poomsae{border-color:var(--green);}
+  .menu-card.c-commands{border-color:var(--red);}
+  .menu-card.c-tenets{border-color:var(--gold-dark);}
+  .menu-card.c-games{
+    background:linear-gradient(135deg, var(--purple) 0%, #5a189a 100%);
+    border-color:var(--gold);
+    box-shadow:0 8px 20px rgba(123,44,191,0.38);
+    position:relative;overflow:hidden;
+    animation:gamesBorderGlimmer 2s ease-in-out infinite;
+  }
+  .menu-card.c-games::before{
+    content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;
+    background:linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+    transform:skewX(-20deg);pointer-events:none;
+    animation:gamesShineSweep 2.4s ease-in-out infinite;
+  }
+  @keyframes gamesShineSweep{
+    0%{left:-60%;}
+    45%{left:130%;}
+    100%{left:130%;}
+  }
+  @keyframes gamesBorderGlimmer{
+    0%,100%{border-color:var(--gold); box-shadow:0 8px 20px rgba(123,44,191,0.38);}
+    50%{border-color:#ffe066; box-shadow:0 8px 20px rgba(123,44,191,0.38), 0 0 16px 3px rgba(255,224,102,0.7);}
+  }
+  .menu-card.c-games h3{color:white;}
+  .menu-card.c-games p{color:rgba(255,255,255,0.85);}
+  .menu-card.c-games .emoji{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:50px;height:50px;border-radius:50%;margin:0 auto 6px;font-size:1.7rem;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    box-shadow:0 4px 10px rgba(251,133,0,0.4);
+    position:relative;z-index:1;
+  }
+
+  .section-head{display:flex; align-items:center; gap:10px; margin:6px 0 14px;}
+  .section-head .emoji{font-size:1.7rem;}
+  .section-head h2{margin:0;font-size:1.2rem;}
+  .section-head p{margin:0;font-size:0.78rem;color:#666;font-weight:600;}
+  .section-head .tour-help-btn{margin-left:auto;flex:0 0 auto;}
+
+  .sub-pills{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;}
+  .sub-pill{
+    flex:0 0 auto;padding:9px 14px;border-radius:999px;border:2px solid #eee;background:white;
+    font-weight:800;font-size:0.82rem;color:var(--blue);cursor:pointer;white-space:nowrap;
+  }
+  .sub-pill.active{background:var(--blue);color:white;border-color:var(--blue);}
+
+  /* Word card (used on Counting / Poomsae / Commands browse screens, and the
+     "reveal" step after a correct Games answer) */
+  .word-card{
+    background:white;border-radius:var(--card-radius);box-shadow:var(--shadow);
+    padding:20px 18px;text-align:center;position:relative;margin-bottom:14px;
+  }
+  .word-card .num-badge, .word-card .emoji-badge{
+    position:absolute;top:14px;left:14px;font-size:0.72rem;font-weight:800;
+    background:var(--cream);color:var(--gold-dark);border-radius:999px;padding:4px 10px;
+  }
+  .word-card .hangul-xl{font-size:2.1rem;font-weight:800;color:var(--blue);margin:20px 0 4px;}
+  .word-card .roman-lg{font-size:1.05rem;font-weight:800;color:var(--red);}
+  .word-card .phonetic-lg{font-size:0.82rem;color:#888;font-weight:700;margin-top:2px;}
+  .tenet-step-label{font-size:0.7rem;color:var(--gold-dark);font-weight:800;text-transform:uppercase;letter-spacing:0.4px;margin-top:16px;}
+  .word-card .tenet-name-xl{font-size:1.7rem;margin:8px 0 4px;}
+  .tenet-hangul-hint{color:#999;font-weight:700;}
+  .example-scenario-text{font-size:1.05rem;font-weight:700;color:var(--blue);line-height:1.4;margin:8px 0 2px;}
+  .quiz-word-hidden{font-size:3rem;line-height:1.2;margin:14px 0 4px;}
+  .show-word-btn{background:none;border:none;color:#666;font-weight:700;font-size:0.8rem;text-decoration:underline;padding:10px 12px;margin-top:4px;cursor:pointer;}
+  .quiz-sound-note{font-size:0.82rem;font-weight:700;color:#7a4a00;margin-top:8px;}
+  .quiz-word-hidden[hidden], .show-word-btn[hidden], .quiz-sound-note[hidden]{display:none;}
+  .syllable-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;margin:12px 0 2px;}
+  .syllable-btn{
+    background:var(--cream);color:var(--blue);border:2px solid var(--gold);border-radius:12px;
+    padding:8px 12px;font-weight:800;font-size:0.92rem;cursor:pointer;
+  }
+  .syllable-btn:active{transform:scale(0.94);}
+  .syllable-sep{color:#ccc;font-weight:800;margin:0 1px;}
+  .word-card .meaning-lg{
+    display:inline-block;background:var(--green);color:white;font-weight:800;
+    padding:5px 16px;border-radius:999px;font-size:0.85rem;margin:12px 0 6px;
+  }
+  .word-card .extra-note{font-size:0.78rem;color:#888;font-weight:600;margin-bottom:6px;}
+  .audio-row{display:flex;gap:10px;justify-content:center;margin:14px 0 2px;flex-wrap:wrap;}
+  .audio-btn{
+    background:var(--blue);color:white;border:none;border-radius:999px;padding:11px 18px;
+    font-weight:800;font-size:0.86rem;cursor:pointer;box-shadow:0 4px 12px rgba(29,53,87,0.3);
+    display:flex;align-items:center;gap:6px;
+  }
+  .audio-btn:active{transform:scale(0.95);}
+
+
+  .examples-box{background:#f8f5ef;border-radius:14px;padding:12px 16px;margin-top:10px;text-align:left;}
+  .examples-label{font-size:0.68rem;color:var(--gold-dark);font-weight:800;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;}
+  .examples-list{margin:0;padding-left:18px;}
+  .examples-list li{font-size:0.82rem;color:var(--blue);font-weight:600;margin-bottom:4px;}
+  .examples-list li:last-child{margin-bottom:0;}
+
+  .abbrev-note{background:rgba(69,123,157,0.1);border-radius:14px;padding:12px 16px;margin-top:10px;text-align:left;}
+  .abbrev-label{font-size:0.68rem;color:var(--blue-light);font-weight:800;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+  .abbrev-note p{margin:0 0 8px;font-size:0.82rem;color:var(--blue);font-weight:600;}
+
+  /* Games */
+  .game-cat-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+  .game-cat-card{
+    background:linear-gradient(135deg, var(--purple) 0%, #5a189a 100%);
+    border-radius:var(--card-radius);padding:18px 10px;text-align:center;
+    box-shadow:0 8px 20px rgba(123,44,191,0.38);border:3px solid var(--gold);cursor:pointer;
+    position:relative;overflow:hidden;
+    animation:gamesBorderGlimmer 2s ease-in-out infinite;
+  }
+  .game-cat-card::before{
+    content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;
+    background:linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+    transform:skewX(-20deg);pointer-events:none;
+    animation:gamesShineSweep 2.4s ease-in-out infinite;
+  }
+  .game-cat-card:active{transform:scale(0.96);}
+  .game-cat-card .emoji{
+    font-size:1.7rem;display:inline-flex;align-items:center;justify-content:center;
+    width:50px;height:50px;border-radius:50%;margin-bottom:6px;
+    background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    box-shadow:0 4px 10px rgba(251,133,0,0.4);
+    position:relative;z-index:1;
+  }
+  .game-cat-card h3{margin:0;font-size:0.9rem;color:white;position:relative;z-index:1;}
+  .game-back-btn{margin-bottom:12px;}
+  .game-header{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-bottom:12px;}
+  .game-header .game-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .game-header .game-title{font-weight:800;color:var(--blue);font-size:0.95rem;}
+  .game-header .game-counter{font-size:0.8rem;font-weight:800;color:var(--blue-light);background:white;border-radius:999px;padding:4px 12px;box-shadow:var(--shadow);white-space:nowrap;}
+  .game-header .game-streak{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.82rem;font-weight:800;color:var(--gold-dark);}
+  .game-header .game-streak .best-streak{color:var(--blue-light);}
+  .phase2-banner{
+    background:rgba(255,183,3,0.18);border:2px dashed var(--gold-dark);border-radius:14px;
+    padding:8px 12px;font-size:0.78rem;font-weight:800;color:#7a4a00;text-align:center;margin-bottom:12px;
+  }
+  .exit-game-btn{
+    background:var(--red);border:none;color:white;border-radius:999px;
+    padding:8px 16px;font-weight:800;font-size:0.76rem;cursor:pointer;
+    box-shadow:0 4px 10px rgba(230,57,70,0.35);
+  }
+  .exit-game-btn:active{transform:scale(0.95);}
+  .game-head-btns{display:flex;align-items:center;gap:8px;}
+  .pause-game-btn{
+    background:white;border:2px solid var(--gold-dark);color:var(--gold-dark);border-radius:999px;
+    padding:8px 16px;font-weight:800;font-size:0.76rem;cursor:pointer;
+    box-shadow:0 4px 10px rgba(251,133,0,0.2);
+  }
+  .pause-game-btn:active{transform:scale(0.95);}
+  .resume-game-banner{
+    display:flex;align-items:center;gap:12px;background:linear-gradient(120deg, rgba(255,183,3,0.2) 0%, rgba(251,133,0,0.12) 100%);
+    border:2px dashed var(--gold-dark);border-radius:18px;padding:12px 14px;margin-bottom:14px;
+  }
+  .resume-game-banner .rg-emoji{font-size:1.6rem;flex:0 0 auto;}
+  .resume-game-banner .rg-text{flex:1;font-size:0.82rem;font-weight:700;color:#7a4a00;line-height:1.3;}
+  .resume-game-banner button{
+    background:linear-gradient(120deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color:white;border:none;border-radius:999px;padding:9px 16px;font-weight:800;
+    font-size:0.78rem;cursor:pointer;white-space:nowrap;box-shadow:0 4px 10px rgba(251,133,0,0.35);
+  }
+  .resume-game-banner button:active{transform:scale(0.95);}
+  .confetti-piece{
+    position:fixed; bottom:0; left:0; width:9px; height:14px; z-index:700;
+    pointer-events:none; opacity:0.95;
+    animation:confettiBurst 1.1s ease-out forwards;
+  }
+  @keyframes confettiBurst{
+    0%{transform:translate(0,0) rotate(0deg); opacity:1;}
+    100%{transform:translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity:0;}
+  }
+  .choice-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .choice-btn{
+    background:#f4f7fb;border:2px solid #e4ecf5;border-radius:14px;padding:14px 16px;
+    font-weight:800;font-size:0.95rem;color:var(--blue);cursor:pointer;text-align:left;width:100%;
+    transition:background 0.35s ease, border-color 0.35s ease, border-width 0.35s ease, color 0.35s ease;
+  }
+  .choice-btn:active{transform:scale(0.98);}
+  .choice-btn.correct{background:rgba(42,157,143,0.15);border-color:var(--green);color:var(--green);}
+  .choice-btn.wrong{background:rgba(230,57,70,0.12);border-color:var(--red);color:var(--red);animation:shakeBtn .35s ease;}
+  .choice-btn:disabled{cursor:default;opacity:0.65;}
+  .choice-btn.correct:disabled, .choice-btn.wrong:disabled{opacity:1;}
+  .choice-btn.unlocked{
+    background:#ffffff; border-color:var(--gold-dark); border-width:3px; color:var(--blue);
+  }
+  .choice-btn.unlocked.correct{background:rgba(42,157,143,0.15);border-color:var(--green);color:var(--green);}
+  .choice-btn.unlocked.wrong{background:rgba(230,57,70,0.12);border-color:var(--red);color:var(--red);}
+  @keyframes shakeBtn{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .round-feedback{min-height:22px;margin:10px 0 2px;font-size:0.95rem;font-weight:800;text-align:center;}
+  .next-round-btn{
+    margin-top:14px;width:100%;background:linear-gradient(120deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color:var(--blue);border:none;padding:14px 20px;border-radius:999px;font-weight:800;
+    font-size:0.95rem;cursor:pointer;box-shadow:0 6px 16px rgba(251,133,0,0.35);
+  }
+  .next-round-btn:active{transform:scale(0.97);}
+  .hint-card{
+    background:rgba(255,183,3,0.14);border:2px dashed var(--gold-dark);border-radius:var(--card-radius);
+    padding:16px 18px;text-align:center;margin-top:12px;
+  }
+  .hint-card .hint-label{font-size:0.68rem;color:var(--gold-dark);font-weight:800;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;}
+  .hint-card .hint-text{font-size:0.9rem;font-weight:700;color:#7a4a00;line-height:1.4;}
+  .encourage-line{font-size:0.82rem;font-weight:700;color:var(--blue);text-align:center;margin:10px 0 0;}
+  .game-report-head{text-align:center;margin-bottom:6px;}
+  .game-report-head .emoji{font-size:2.6rem;}
+  .game-report-head h2{margin:6px 0 2px;color:var(--blue);}
+  .game-report-head p{margin:0;color:#777;font-weight:600;font-size:0.85rem;}
+  .challenge-results{display:flex;gap:10px;margin:14px 0;text-align:left;}
+  .cr-col{flex:1;min-width:0;background:white;border-radius:14px;padding:10px;box-shadow:var(--shadow);}
+  .cr-col h4{margin:0 0 8px;font-size:0.72rem;color:var(--blue);}
+  .cr-list{display:flex;flex-wrap:wrap;gap:5px;}
+  .cr-chip{background:#f4f7fb;border-radius:999px;padding:4px 10px;font-size:0.7rem;font-weight:800;color:var(--blue);box-shadow:0 2px 5px rgba(0,0,0,0.08);}
+  .cr-empty{font-size:0.7rem;color:#999;font-style:italic;}
+  .game-report-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;}
+  .ghost-btn{
+    background:var(--gold-dark);border:2px solid var(--gold-dark);color:white;border-radius:999px;
+    padding:11px 20px;font-weight:800;font-size:0.85rem;cursor:pointer;box-shadow:0 4px 12px rgba(251,133,0,0.35);
+  }
+  .ghost-btn:active{transform:scale(0.96);}
+
+  /* Modal (mic feedback + settings) */
+  .modal-overlay{position:fixed;inset:0;background:rgba(29,53,87,0.55);display:none;align-items:center;justify-content:center;z-index:400;padding:20px;backdrop-filter:blur(2px);}
+  .modal-overlay.open{display:flex;}
+  .modal-box{background:white;border-radius:24px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.35);max-height:85vh;overflow-y:auto;position:relative;text-align:center;}
+  .modal-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#f1f1f1;border:none;font-size:1.1rem;cursor:pointer;}
+  .modal-box h3{margin:6px 0 2px;color:var(--blue);}
+  .primary-btn{background:linear-gradient(120deg, var(--gold) 0%, var(--gold-dark) 100%);color:var(--blue);border:none;padding:14px 30px;border-radius:999px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 6px 16px rgba(251,133,0,0.35);margin-top:14px;}
+  .primary-btn:active{transform:scale(0.96);}
+
+  /* Tutorial / onboarding popups. The overlay itself stays transparent --
+     the dimmed/blurred look comes from 4 "curtain" panels that tile around
+     whichever element is being explained, leaving a bright cutout (plus a
+     glowing ring) right over it, with the popup card anchored beside it and
+     a little triangle pointing back at it. When a step has no specific
+     target (just the welcome message), the top panel alone covers the
+     whole screen and the card is centered instead. */
+  .tutorial-overlay{background:transparent;backdrop-filter:none;padding:0;z-index:600;pointer-events:none;}
+  .tutorial-dim{position:fixed;background:rgba(29,53,87,0.72);backdrop-filter:blur(8px);pointer-events:auto;z-index:600;}
+  .tutorial-guard{position:fixed;background:transparent;pointer-events:none;z-index:601;display:none;}
+  .tutorial-guard.show{display:block;pointer-events:auto;}
+  .tutorial-highlight-ring{
+    position:fixed;border:3px solid var(--gold);border-radius:16px;
+    box-shadow:0 0 0 4px rgba(255,183,3,0.35), 0 0 20px rgba(255,183,3,0.7);
+    pointer-events:none;z-index:601;display:none;transition:all 0.2s ease;
+  }
+  .tutorial-highlight-ring.show{display:block;}
+  .tutorial-box{position:fixed;width:264px;max-width:calc(100vw - 32px);padding:18px 18px 16px;z-index:602;text-align:center;pointer-events:auto;}
+  .tutorial-narrator{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;}
+  .tutorial-narrator-face{font-size:1.4rem;line-height:1;}
+  .tutorial-narrator-name{font-size:0.66rem;color:var(--gold-dark);font-weight:800;text-transform:uppercase;letter-spacing:0.4px;}
+  .tutorial-emoji{font-size:2.1rem;line-height:1;margin-bottom:2px;}
+  .tutorial-box h3{margin:2px 0 6px;color:var(--blue);font-size:1.05rem;}
+  .tutorial-body{color:#444;font-size:0.88rem;line-height:1.35;margin:0 0 12px;}
+  .tutorial-dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px;}
+  .tutorial-dot{width:7px;height:7px;border-radius:50%;background:#e3e3e3;transition:all 0.2s;}
+  .tutorial-dot.active{background:var(--gold-dark);width:18px;border-radius:5px;}
+  .tutorial-next-btn{
+    background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border:none;color:white;border-radius:999px;padding:12px 28px;font-weight:800;font-size:0.95rem;
+    cursor:pointer;box-shadow:0 6px 18px rgba(251,133,0,0.45);
+    animation:tutorialPulse 1.6s ease-in-out infinite;
+  }
+  .tutorial-next-btn:active{transform:scale(0.95);animation:none;}
+  @keyframes tutorialPulse{
+    0%,100%{box-shadow:0 6px 18px rgba(251,133,0,0.45);}
+    50%{box-shadow:0 8px 26px rgba(251,133,0,0.8);}
+  }
+  .tutorial-arrow{position:absolute;width:16px;height:16px;background:white;transform:rotate(45deg);display:none;}
+  .tutorial-arrow.arrow-up{top:-8px;}
+  .tutorial-arrow.arrow-down{bottom:-8px;}
+  .tutorial-arrow.show{display:block;}
+
+  /* Pre-game "ready, set, go" popup -- its Start button is deliberately
+     plain/muted at first and only lights up (gold + the same pulse as the
+     tutorial Next buttons) a beat later, to draw a young player's eye to it
+     once they've had a moment to read. */
+  .game-intro-btn{background:#dfe6ee;color:#8a97a8;box-shadow:none;animation:none;}
+  .game-intro-btn.ready{
+    background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color:white;box-shadow:0 6px 18px rgba(251,133,0,0.45);
+    animation:tutorialPulse 1.6s ease-in-out infinite;
+  }
+
+  /* Settings modal */
+  .voice-settings-card{text-align:left;}
+  .voice-status-line{font-size:0.72rem;color:#888;font-weight:600;margin-bottom:12px;}
+  .voice-status-line strong{color:var(--blue);}
+  .voice-slider-row{margin-bottom:14px;}
+  .voice-slider-row label{display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--blue);margin-bottom:4px;}
+  .voice-slider-row label span.val{color:var(--gold-dark);}
+  .voice-slider-row input[type="range"]{width:100%;}
+  .voice-settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;justify-content:center;}
+  .voice-test-btn{background:var(--blue);color:white;border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:0.78rem;cursor:pointer;}
+  .voice-reset-btn{background:var(--gold-dark);border:2px solid var(--gold-dark);color:white;border-radius:999px;padding:9px 16px;font-weight:800;font-size:0.78rem;cursor:pointer;}
+
+  footer{text-align:center;font-size:0.7rem;color:#aa8a5c;font-weight:700;padding:10px 0 20px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="top-row">
+      <div>
+        <h1>🥋 MTEAM Korean Trainer</h1>
+        <p class="subtitle">Team-M Taekwondo &middot; Learn &amp; Practice Your Korean</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="icon-btn" id="helpBtn" aria-label="Replay the tour">❓</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+      </div>
+    </div>
+    <div class="belt-strip">
+      <span style="background:#fff"></span><span style="background:#ffd60a"></span><span style="background:#2a9d8f"></span><span style="background:#1d3557"></span><span style="background:#e63946"></span><span style="background:#000"></span>
+    </div>
+  </header>
+
+  <nav id="mainNav">
+    <button data-screen="home" class="active">🏠 Home</button>
+    <button data-screen="counting">🔢 Counting</button>
+    <button data-screen="poomsae">🥋 Poomsae</button>
+    <button data-screen="commands">🫡 Commands</button>
+    <button data-screen="tenets">🌟 Tenets</button>
+    <button data-screen="games">🎮 Games</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="screen-home">
+      <div class="mascot-bubble">
+        <div class="mascot-face">🐯🥋</div>
+        <div class="mascot-text"><span class="mascot-name">Coach Tiger says</span><span id="homeGreeting"></span></div>
+      </div>
+      <div class="hero">
+        <h2>Annyeong, Color Belt!</h2>
+        <p>Jump into any section below, anytime -- nothing to unlock.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card c-counting" data-goto="counting"><span class="emoji">🔢</span><h3>Counting</h3><p>1-10 in Korean</p></div>
+        <div class="menu-card c-poomsae" data-goto="poomsae"><span class="emoji">🥋</span><h3>Poomsae</h3><p>Forms 1-8</p></div>
+        <div class="menu-card c-commands" data-goto="commands"><span class="emoji">🫡</span><h3>Commands</h3><p>Dojang basics</p></div>
+        <div class="menu-card c-tenets" data-goto="tenets"><span class="emoji">🌟</span><h3>5 Tenets</h3><p>Core values</p></div>
+        <div class="menu-card c-games" data-goto="games"><span class="emoji">🎮</span><h3>Games</h3><p>Play &amp; match</p></div>
+      </div>
+    </section>
+
+    <!-- COUNTING -->
+    <section class="screen" id="screen-counting">
+      <div class="section-head">
+        <span class="emoji">🔢</span>
+        <div><h2>Counting</h2><p>Korean actually has two ways to count!</p></div>
+        <button class="icon-btn tour-help-btn" id="countingHelpBtn" aria-label="Replay the counting tour">❓</button>
+      </div>
+      <div class="sub-pills" id="countingSubnav">
+        <button class="sub-pill active" data-sub="native">Native Korean (1-10)</button>
+        <button class="sub-pill" data-sub="sino">Sino-Korean (1-8)</button>
+      </div>
+      <div id="countingArea"></div>
+    </section>
+
+    <!-- POOMSAE -->
+    <section class="screen" id="screen-poomsae">
+      <div class="section-head">
+        <span class="emoji">🥋</span>
+        <div><h2>Poomsae</h2><p>The 8 Taegeuk forms and how to say them.</p></div>
+      </div>
+      <div id="poomsaeArea"></div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section class="screen" id="screen-commands">
+      <div class="section-head">
+        <span class="emoji">🫡</span>
+        <div><h2>Commands</h2><p>The basic dojang commands you'll hear every class.</p></div>
+      </div>
+      <div id="commandsArea"></div>
+    </section>
+
+    <!-- 5 TENETS -->
+    <section class="screen" id="screen-tenets">
+      <div class="section-head">
+        <span class="emoji">🌟</span>
+        <div><h2>5 Tenets</h2><p>The core values behind every Taekwondo practitioner.</p></div>
+      </div>
+      <div id="tenetsArea"></div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="screen" id="screen-games">
+      <div class="section-head">
+        <span class="emoji">🎮</span>
+        <div><h2>Games</h2><p>Hear or read it, then pick the right answer!</p></div>
+      </div>
+      <div id="gamesArea"></div>
+    </section>
+  </main>
+
+  <footer>Made for Team-M Taekwondo Color Belts 🥋🥇</footer>
+</div>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal-box" id="modalContent"></div></div>
+<div class="modal-overlay tutorial-overlay" id="tutorialOverlay">
+  <div class="tutorial-dim" id="tdimTop"></div>
+  <div class="tutorial-dim" id="tdimBottom"></div>
+  <div class="tutorial-dim" id="tdimLeft"></div>
+  <div class="tutorial-dim" id="tdimRight"></div>
+  <div class="tutorial-guard" id="tutorialGuard"></div>
+  <div class="tutorial-highlight-ring" id="tutorialRing"></div>
+  <div class="modal-box tutorial-box" id="tutorialContent"></div>
+</div>
+
+<!-- The "5 Tenets Weekly Examples" game's content lives in its own file so
+     it can be replaced week to week without touching any app logic here.
+     Must be kept in the same folder as this HTML file. If it's missing,
+     that one game category just won't show up -- everything else (and the
+     "5 Tenets Definitions" game) still works fine. -->
+<script src="tenet-examples.js"></script>
+<script>
+/* ======================= DATA ======================= */
+const RAW = {
+  command: [
+    {id:"cmd-1", roman:"Charyeot", hangul:"차렷", phonetic:"chah-ryuht", meaning:"Attention!", mnemonic:"Stand tall and still, like a robot snapping to attention.", hint:"Stand tall and still, like a robot snapping to ___!", emoji:"🫡"},
+    {id:"cmd-2", roman:"Kyungnae", hangul:"경례", phonetic:"kyung-neh", meaning:"Bow", mnemonic:"Bow like you're greeting a king.", hint:"___ like you're greeting a king.", emoji:"🙇",
+      // 경's ㅇ batchim turns 례's ㄹ into ㄴ (경례 -> "kyung-nyeh") -- 례 tapped
+      // alone would otherwise say "rye", so the 2nd syllable button speaks 녜.
+      syllableSound:{1:"녜"}},
+    {id:"cmd-3", roman:"Joonbi", hangul:"준비", phonetic:"joon-bee", meaning:"Ready Stance", mnemonic:"Get ready to \"jump\" into action.", hint:"This is the stance you get into right before the action starts: ___.", emoji:"🧍"},
+    {id:"cmd-4", roman:"Shijak", hangul:"시작", phonetic:"shee-jahk", meaning:"Begin!", mnemonic:"\"Shi\" like you're about to shift into action.", hint:"This command means it's time to ___!", emoji:"🚦"},
+    {id:"cmd-5", roman:"Geuman", hangul:"그만", phonetic:"guh-mahn", meaning:"Stop", mnemonic:"\"Give me a minute\" to pause and freeze.", hint:"This command tells you to ___ -- pause and freeze right where you are.", emoji:"✋"},
+    {id:"cmd-6", roman:"Baro", hangul:"바로", phonetic:"bah-roh", meaning:"Return to Ready Stance", mnemonic:"Like heading \"back\" to the starting row.", hint:"This command means ___ -- head back to your starting stance.", emoji:"↩️"},
+    {id:"cmd-7", roman:"Swieo", hangul:"쉬어", phonetic:"shwee-uh", meaning:"Relax / At Ease", mnemonic:"\"Sway\" your shoulders loose and relax.", hint:"This command means ___ -- let your shoulders go loose.", emoji:"😌"},
+  ],
+  number: [
+    {id:"num-1", num:1, roman:"Hana", hangul:"하나", phonetic:"hah-nah", hint:"This is the very first native Korean number -- say it when you're counting just one of something: ___."},
+    {id:"num-2", num:2, roman:"Dul", hangul:"둘", phonetic:"dool", hint:"This is the second native Korean number -- said right after Hana when counting two of something: ___."},
+    {id:"num-3", num:3, roman:"Set", hangul:"셋", phonetic:"set", hint:"This is the third native Korean number -- used when counting three of something: ___."},
+    {id:"num-4", num:4, roman:"Net", hangul:"넷", phonetic:"net", hint:"This is the fourth native Korean number -- used when counting four of something: ___."},
+    {id:"num-5", num:5, roman:"Dasot", hangul:"다섯", phonetic:"dah-suht", hint:"This is the fifth native Korean number -- used when counting five of something: ___.",
+      abbrev:{note:"You'll often hear this said quickly in class, almost like \"dahs\" -- with a hissing \"s\" sound at the end -- Dasot is still the correct full word to learn."}},
+    {id:"num-6", num:6, roman:"Yosot", hangul:"여섯", phonetic:"yuh-suht", hint:"This is the sixth native Korean number -- used when counting six of something: ___.",
+      abbrev:{note:"You'll often hear this said quickly in class, almost like \"yuhs\" -- with a hissing \"s\" sound at the end -- Yosot is still the correct full word to learn."}},
+    {id:"num-7", num:7, roman:"Ilgop", hangul:"일곱", phonetic:"eel-gohp", hint:"This is the seventh native Korean number -- used when counting seven of something: ___."},
+    {id:"num-8", num:8, roman:"Yodol", hangul:"여덟", phonetic:"yuh-dohl", hint:"This is the eighth native Korean number -- used when counting eight of something: ___."},
+    {id:"num-9", num:9, roman:"Ahop", hangul:"아홉", phonetic:"ah-hohp", hint:"This is the ninth native Korean number -- used when counting nine of something: ___."},
+    {id:"num-10", num:10, roman:"Yeol", hangul:"열", phonetic:"yuhl", hint:"This is the tenth and final native Korean number in this set -- used when counting ten of something: ___."},
+  ],
+  // Korean's OTHER counting system -- Sino-Korean (borrowed from Chinese
+  // numerals), as opposed to the Native Korean system above. It's what every
+  // Taegeuk poomsae name is built from (e.g. "Taegeuk IL Jang" = Taegeuk
+  // Chapter ONE). Stops at 8 (not 10) since that's exactly as far as poomsae
+  // numbering goes.
+  sinoNumber: [
+    {id:"sino-1", num:1, roman:"Il", hangul:"일", phonetic:"il", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 1st form."},
+    {id:"sino-2", num:2, roman:"Ee", hangul:"이", phonetic:"ee", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 2nd form."},
+    {id:"sino-3", num:3, roman:"Sam", hangul:"삼", phonetic:"sahm", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 3rd form."},
+    {id:"sino-4", num:4, roman:"Sa", hangul:"사", phonetic:"sah", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 4th form."},
+    {id:"sino-5", num:5, roman:"O", hangul:"오", phonetic:"oh", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 5th form."},
+    {id:"sino-6", num:6, roman:"Yuk", hangul:"육", phonetic:"yook", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 6th form."},
+    {id:"sino-7", num:7, roman:"Chil", hangul:"칠", phonetic:"chil", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 7th form."},
+    {id:"sino-8", num:8, roman:"Pal", hangul:"팔", phonetic:"pahl", hint:"This Sino-Korean number is hiding inside \"Taegeuk ___ Jang\" -- Taegeuk's 8th and final form."},
+  ],
+  // NOTE on hangul spelling: Taegeuk forms are numbered using the SINO-Korean
+  // counting system (il, ee, sam, sa, o, yuk, chil, pal) rather than the
+  // NATIVE Korean one above. The hangul spells that numeral out in full
+  // (e.g. 일 for "Il") with a real space before "장" -- without that space,
+  // Korean TTS slurs "Taegeuk" and "Il-jang" into one blended word instead of
+  // pronouncing them as two distinct pieces. getPoomsaeChunks() below relies
+  // on that same space to find the word boundary.
+  poomsae: [
+    {id:"poom-1", num:1, roman:"Taegeuk Il Jang", hangul:"태극 일장", desc:"The first form.", hint:"This is the very first Taegeuk form every student learns: Taegeuk ___."},
+    {id:"poom-2", num:2, roman:"Taegeuk Ee Jang", hangul:"태극 이장", desc:"The second form.", hint:"This is the second Taegeuk form, right after the very first one: Taegeuk ___."},
+    {id:"poom-3", num:3, roman:"Taegeuk Sam Jang", hangul:"태극 삼장", desc:"The third form.", hint:"This is the third Taegeuk form, right after Ee Jang: Taegeuk ___."},
+    {id:"poom-4", num:4, roman:"Taegeuk Sa Jang", hangul:"태극 사장", desc:"The fourth form.", hint:"This is the fourth Taegeuk form, right in the middle of the set: Taegeuk ___."},
+    {id:"poom-5", num:5, roman:"Taegeuk O Jang", hangul:"태극 오장", desc:"The fifth form.", hint:"This is the fifth Taegeuk form, just past the halfway point: Taegeuk ___."},
+    {id:"poom-6", num:6, roman:"Taegeuk Yuk Jang", hangul:"태극 육장", desc:"The sixth form.", hint:"This is the sixth Taegeuk form, two forms before the end: Taegeuk ___.",
+      // 육's ㄱ batchim tenses the following plain ㅈ (육장 -> "yuk-jjang") -- the
+      // "Jang" chunk tapped alone would otherwise say plain "jang".
+      chunkSound:{2:"짱"}},
+    {id:"poom-7", num:7, roman:"Taegeuk Chil Jang", hangul:"태극 칠장", desc:"The seventh form.", hint:"This is the seventh Taegeuk form, just one before the last: Taegeuk ___."},
+    {id:"poom-8", num:8, roman:"Taegeuk Pal Jang", hangul:"태극 팔장", desc:"The eighth and final form.", hint:"This is the eighth and final Taegeuk form, bringing together everything learned before it: Taegeuk ___."},
+  ],
+  // The 5 Tenets of Taekwondo -- core values rather than vocabulary, so this
+  // section (and its definitions/examples) stays in English, per the
+  // simplified rebuild's scope. Korean term + hangul + romanization still
+  // given for each one, since every tenet does have an official Korean name
+  // that's commonly taught alongside the English. `desc` is each tenet's
+  // definition (reuses the same field Poomsae uses for its explanatory
+  // note, so it shows the same way on the word card); `examples` is a short
+  // list of real-life ways kids might see each tenet in action.
+  // Sources: hangul/romanization cross-checked against taekwondonation.com,
+  // austkd.com.au, and pacificinternationaltaekwondo.com.au (which agree on
+  // Geuk Gi for Self-Control over taekwondonation's "Kuk Chi").
+  tenet: [
+    {id:"tenet-1", num:1, roman:"Yeui", hangul:"예의", phonetic:"yeh-wee", meaning:"Courtesy", emoji:"🙇",
+      desc:"Showing real respect for the people around you -- not just good manners, but genuinely treating others the way you'd want to be treated.",
+      shortDef:"Showing real respect to others",
+      examples:["Holding the door open for the person behind you","Helping out at home without being asked","Saying \"thank you\" and using respectful words with your elders","Offering your seat to someone who needs it more"],
+      hintName:"This tenet is all about treating people with real respect, like living by the golden rule. It's called ___.",
+      hintDef:"Think about what being genuinely polite and respectful to everyone around you really looks like -- that's the idea behind this tenet."},
+    {id:"tenet-2", num:2, roman:"Yeomchi", hangul:"염치", phonetic:"yuhm-chee", meaning:"Integrity", emoji:"🤝",
+      desc:"Doing what's right even when no one's watching -- being honest and keeping your word.",
+      shortDef:"Doing what's right, even unseen",
+      examples:["Keeping a promise even when it's hard","Going back to pay for something you forgot to","Never betraying a friend's trust","Telling a cashier they gave you too much change"],
+      hintName:"This tenet means being honest and doing the right thing, even when it's hard. It's called ___.",
+      hintDef:"Think about what it means to always be honest and keep your word, even when no one would notice if you didn't."},
+    {id:"tenet-3", num:3, roman:"Innae", hangul:"인내", phonetic:"in-nay", meaning:"Perseverance", emoji:"💪",
+      desc:"Sticking with something and continuing to improve, even when it's hard or progress feels slow.",
+      shortDef:"Keep trying, even when it's hard",
+      examples:["A swimmer who trains every night for an upcoming championship","A kid who keeps trying to ride a bike after falling off","Soccer players practicing until it gets dark outside","Remaking a poster for a project even after the first draft goes wrong"],
+      hintName:"This tenet is about not giving up and continuing to improve, even when it's tough. It's called ___.",
+      hintDef:"Think about what it takes to keep showing up and trying your best, even when things don't go well right away."},
+    {id:"tenet-4", num:4, roman:"Geukgi", hangul:"극기", phonetic:"geuk-gee", meaning:"Self-Control", emoji:"🧘",
+      // 극's ㄱ batchim tenses the following plain ㄱ (극기 -> "geuk-ggi") -- 기
+      // tapped alone would otherwise say plain "gi", so it speaks 끼 instead.
+      syllableSound:{1:"끼"},
+      desc:"Managing your emotions and reactions -- staying calm, focused, and disciplined, especially under pressure.",
+      shortDef:"Staying calm and in control",
+      examples:["Not reacting when someone tries to provoke you","Staying calm even as you start to feel frustrated or angry","Focusing on your own goals instead of getting distracted","Holding back in sparring instead of losing your temper"],
+      hintName:"This tenet is about staying calm and in control of your emotions, especially under pressure. It's called ___.",
+      hintDef:"Think about what it means to stay calm and keep your emotions in check, even when something makes you want to react."},
+    {id:"tenet-5", num:5, roman:"Baekjul Boolgool", hangul:"백절불굴", phonetic:"baek-jul-bool-gool", meaning:"Indomitable Spirit", emoji:"🔥",
+      // 백's ㄱ batchim tenses the following plain ㅈ (백절 -> "baek-jjeol") -- 절
+      // tapped alone would otherwise say plain "jeol", so it speaks 쩔 instead.
+      syllableSound:{1:"쩔"},
+      desc:"Having the courage to keep going no matter what -- treating every setback as a chance to learn and try again.",
+      shortDef:"Never giving up, no matter what",
+      examples:["Thomas Edison trying thousands of times before inventing a working lightbulb","Getting back up after losing a sparring match and training even harder","Not giving up on a goal even after a big setback","Believing you can improve no matter how many times you've struggled"],
+      hintName:"This tenet is about having the courage to keep going no matter how many times you fail. It's called ___.",
+      hintDef:"Think about what it means to never give up, even when the odds feel stacked against you."},
+  ],
+};
+const TERMS = {};
+RAW.command.forEach(t => TERMS[t.id] = {...t, category:'command'});
+RAW.number.forEach(t => TERMS[t.id] = {...t, category:'number'});
+RAW.sinoNumber.forEach(t => TERMS[t.id] = {...t, category:'sinoNumber'});
+RAW.poomsae.forEach(t => TERMS[t.id] = {...t, category:'poomsae'});
+RAW.tenet.forEach(t => TERMS[t.id] = {...t, category:'tenet'});
+
+function meaningTextFor(term){
+  if (term.category === 'number' || term.category === 'sinoNumber') return `The number ${term.num}`;
+  if (term.category === 'poomsae') return `Taegeuk ${term.num}`;
+  return term.meaning;
+}
+// What the Games quiz tests as the "answer" for a term -- almost always the
+// same as meaningTextFor, except Poomsae: the game quizzes the form's plain
+// English name/number ("Taegeuk 5").
+function gameAnswerTextFor(term){
+  return term.category === 'poomsae' ? `Taegeuk ${term.num}` : meaningTextFor(term);
+}
+
+// Splits a term into its real Korean syllables -- one per Hangul character,
+// each paired with its matching romanized chunk from the `phonetic` field
+// (already hyphenated 1:1 with the Hangul character count for Commands and
+// both Counting sets). Poomsae names don't have a `phonetic` field -- they
+// get their own word-chunk breakdown instead, see getPoomsaeChunks().
+// Tapping one syllable in isolation means Korean TTS reads just that one
+// character, with no neighboring syllable to trigger it -- but standard
+// Korean pronunciation automatically changes certain sounds based on what's
+// next door (batchim assimilation: e.g. ㄱ/ㄷ/ㅂ batchim tenses a following
+// plain ㄱ/ㄷ/ㅂ/ㅅ/ㅈ, and a nasal batchim turns a following ㄹ into ㄴ).
+// Spoken in isolation, those characters revert to their dictionary/alone
+// sound, which can audibly mismatch the phonetic guide shown for the whole
+// word (e.g. 례 alone reads like "rye", not the "nye"/"neh" it actually
+// becomes right after 경's ㅇ batchim in 경례). `syllableSound`/`chunkSound`
+// below let a term override just the AUDIO for one syllable's tap button to
+// the correctly-assimilated character, while the displayed hangul/roman
+// labels stay exactly as actually spelled.
+function getSyllables(term){
+  if (!term.phonetic || term.category === 'poomsae') return null;
+  const romanParts = term.phonetic.split('-');
+  const hangulChars = Array.from(term.hangul);
+  if (romanParts.length !== hangulChars.length) return null;
+  const sound = term.syllableSound || {};
+  return romanParts.map((roman, i) => ({ roman, hangul: hangulChars[i], speakHangul: sound[i] || hangulChars[i] }));
+}
+// Every Taegeuk name follows the same fixed 3-word / 2-hangul-word shape:
+// "Taegeuk" (태극) + the Sino-Korean ordinal fused with "Jang" (e.g. 이장 =
+// "Ee" + "Jang"). Returns the same {roman, hangul, speakHangul} shape as
+// getSyllables() so both can be treated identically by callers.
+function getPoomsaeChunks(term){
+  if (term.category !== 'poomsae' || !term.roman || !term.hangul) return null;
+  const words = term.roman.trim().split(/\s+/);
+  const hangulWords = term.hangul.trim().split(/\s+/);
+  if (words.length !== 3 || hangulWords.length !== 2) return null;
+  const numJangChars = Array.from(hangulWords[1]);
+  if (numJangChars.length !== 2) return null;
+  const sound = term.chunkSound || {};
+  return [
+    { roman: words[0], hangul: hangulWords[0], speakHangul: sound[0] || hangulWords[0] },
+    { roman: words[1], hangul: numJangChars[0], speakHangul: sound[1] || numJangChars[0] },
+    { roman: words[2], hangul: numJangChars[1], speakHangul: sound[2] || numJangChars[1] },
+  ];
+}
+
+/* ======================= SOUND EFFECTS (minimal, no background music) ======================= */
+let audioCtx = null;
+function getAudioCtx(){
+  if (!audioCtx){
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    audioCtx = new Ctx();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(ctx, freq, startTime, duration, peakGain=0.18){
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.02);
+}
+function playCongratsChime(){
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [523.25, 659.25, 783.99].forEach((freq, i) => playTone(ctx, freq, now + i * 0.09, 0.25));
+}
+function playBuzzTone(){
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'square';
+  osc.frequency.setValueAtTime(190, now);
+  osc.frequency.linearRampToValueAtTime(110, now + 0.2);
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.26);
+}
+function playPopTone(){
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [660, 880].forEach((freq, i) => playTone(ctx, freq, now + i * 0.06, 0.14, 0.15));
+}
+// Light, neutral "tap" feedback for ordinary buttons/cards -- quieter and
+// shorter than the celebratory chimes above so it never fights with them
+// when both fire for the same click (e.g. a quiz choice).
+function playClickTone(){
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  playTone(ctx, 740, ctx.currentTime, 0.07, 0.09);
+}
+// Any click on a button or a clickable card gets a soft tap sound -- this is
+// a single delegated listener (capture phase, so it still fires even if a
+// specific handler elsewhere stops propagation) rather than wiring a sound
+// call into every individual click handler across the app.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('button, .menu-card, .game-cat-card')) playClickTone();
+}, true);
+
+/* ======================= SPEECH ======================= */
+// "Yuna" is Apple's own built-in Korean voice and sounds the most natural
+// across devices, so it's preferred by name when present. Falls back to a
+// male-leaning name hint, then just the first Korean voice the device has.
+let koVoice = null;
+// Declared up here because loadVoices() reads it, and some browsers have their
+// voices ready the moment the page loads.
+let settingsModalOpen = false;
+const MALE_VOICE_HINTS = ['male', 'man', 'minsu', 'minho', 'junho', 'jinho', 'sinji', 'ho', 'yong'];
+function loadVoices(){
+  const voices = speechSynthesis.getVoices();
+  const koVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+  if (!koVoices.length){ koVoice = null; return; }
+  const yunaMatch = koVoices.find(v => v.name.toLowerCase().includes('yuna'));
+  const maleMatch = koVoices.find(v => MALE_VOICE_HINTS.some(h => v.name.toLowerCase().includes(h)));
+  koVoice = yunaMatch || maleMatch || koVoices[0];
+  if (settingsModalOpen) renderSettingsModal();
+}
+if ('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+// Voice speed/pitch are the one thing this app still remembers on a device --
+// they're a device preference (like a volume knob), not practice progress.
+const VOICE_RATE_KEY = 'mteam_kr_voice_rate_v1';
+const VOICE_PITCH_KEY = 'mteam_kr_voice_pitch_v1';
+const DEFAULT_VOICE_RATE = 0.85;
+const DEFAULT_VOICE_PITCH = 1;
+function getVoiceRate(){
+  const v = parseFloat(localStorage.getItem(VOICE_RATE_KEY));
+  return Number.isFinite(v) ? v : DEFAULT_VOICE_RATE;
+}
+function setVoiceRate(v){ localStorage.setItem(VOICE_RATE_KEY, String(v)); }
+function getVoicePitch(){
+  const v = parseFloat(localStorage.getItem(VOICE_PITCH_KEY));
+  return Number.isFinite(v) ? v : DEFAULT_VOICE_PITCH;
+}
+function setVoicePitch(v){ localStorage.setItem(VOICE_PITCH_KEY, String(v)); }
+function speak(text, rate, lang, onend){
+  if (!('speechSynthesis' in window)) {
+    alert("Sorry, your browser doesn't support speech. Try Chrome or Safari!");
+    if (onend) onend();
+    return;
+  }
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang || 'ko-KR';
+  if (!lang && koVoice) utter.voice = koVoice;
+  utter.rate = rate != null ? rate : getVoiceRate();
+  utter.pitch = getVoicePitch();
+  if (onend){ utter.onend = onend; utter.onerror = onend; }
+  speechSynthesis.speak(utter);
+}
+function speakTerm(term, onend){ speak(term.hangul, null, null, onend); }
+
+// Fires once when the modal closes, however it closes (X button or tapping
+// outside) -- consumed immediately so it never leaks into the next modal.
+let modalCloseHook = null;
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  if (modalCloseHook){ const hook = modalCloseHook; modalCloseHook = null; hook(); }
+}
+document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+/* ======================= SETTINGS MODAL ======================= */
+function renderSettingsModal(){
+  const rate = getVoiceRate();
+  const pitch = getVoicePitch();
+  const detectedName = koVoice ? koVoice.name : null;
+  const usingYuna = !!(detectedName && detectedName.toLowerCase().includes('yuna'));
+  const voiceStatus = !detectedName
+    ? `No Korean voice found on this device yet -- try reopening the app.`
+    : usingYuna ? `Using voice: <strong>${detectedName}</strong> ✅` : `Using voice: <strong>${detectedName}</strong> (closest Korean voice found here)`;
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <button class="modal-close" id="closeModalBtn">✕</button>
+    <h3 style="margin-top:0;">🔊 Voice Settings</h3>
+    <div class="voice-settings-card">
+      <div class="voice-status-line">${voiceStatus}</div>
+      <div class="voice-slider-row">
+        <label>Speaking Speed <span class="val" id="voiceRateVal">${rate.toFixed(2)}x</span></label>
+        <input type="range" id="voiceRateSlider" min="0.5" max="1.1" step="0.01" value="${rate}">
+      </div>
+      <div class="voice-slider-row">
+        <label>Pitch <span class="val" id="voicePitchVal">${pitch.toFixed(2)}</span></label>
+        <input type="range" id="voicePitchSlider" min="0.5" max="1.5" step="0.01" value="${pitch}">
+      </div>
+      <div class="voice-settings-actions">
+        <button class="voice-test-btn" id="voiceTestBtn">▶️ Test Voice</button>
+        <button class="voice-reset-btn" id="voiceResetBtn">Reset to Default</button>
+      </div>
+    </div>`;
+  content.querySelector('#closeModalBtn').addEventListener('click', () => { settingsModalOpen = false; closeModal(); });
+  document.getElementById('voiceRateSlider').addEventListener('input', (e) => {
+    const v = parseFloat(e.target.value);
+    setVoiceRate(v);
+    document.getElementById('voiceRateVal').textContent = v.toFixed(2) + 'x';
+  });
+  document.getElementById('voicePitchSlider').addEventListener('input', (e) => {
+    const v = parseFloat(e.target.value);
+    setVoicePitch(v);
+    document.getElementById('voicePitchVal').textContent = v.toFixed(2);
+  });
+  document.getElementById('voiceTestBtn').addEventListener('click', () => speak('안녕하세요'));
+  document.getElementById('voiceResetBtn').addEventListener('click', () => {
+    setVoiceRate(DEFAULT_VOICE_RATE);
+    setVoicePitch(DEFAULT_VOICE_PITCH);
+    renderSettingsModal();
+  });
+}
+function openSettingsModal(){
+  settingsModalOpen = true;
+  renderSettingsModal();
+  document.getElementById('modalOverlay').classList.add('open');
+  playPopTone();
+}
+document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
+
+/* ======================= TUTORIAL / ONBOARDING ======================= */
+// A small step-through popup system for little kids: short, simple words,
+// one idea per card. Each step can name a `target` (a CSS selector for the
+// real button/tab it's talking about) -- when it does, that element gets a
+// glowing highlight ring and the rest of the screen dims and blurs around
+// it, with the popup anchored right next to it and a little arrow pointing
+// back at it, so it's never ambiguous what's being described. A step with
+// no target (just the welcome message) dims the whole screen and centers
+// the card instead. Progress is Next-button-only, on purpose, so kids can't
+// accidentally dismiss it by tapping the dimmed background.
+const ONBOARDING_SEEN_KEY = 'mteam_kr_onboarding_seen_v1';
+const COUNTING_TOUR_SEEN_KEY = 'mteam_kr_counting_tour_seen_v1';
+function isOnboardingSeen(){ return localStorage.getItem(ONBOARDING_SEEN_KEY) === '1'; }
+function setOnboardingSeen(v){ localStorage.setItem(ONBOARDING_SEEN_KEY, v ? '1' : '0'); }
+function isCountingTourSeen(){ return localStorage.getItem(COUNTING_TOUR_SEEN_KEY) === '1'; }
+function setCountingTourSeen(v){ localStorage.setItem(COUNTING_TOUR_SEEN_KEY, v ? '1' : '0'); }
+
+// Shown once, the very first time the app is ever opened on a device.
+const MAIN_TOUR_STEPS = [
+  { emoji: '👋', title: 'Hi there!',
+    body: `This app helps you learn Korean for Taekwondo class. Let's look around!` },
+  { emoji: '🏠', title: 'Home', target: '#mainNav button[data-screen="home"]',
+    body: `Your home base. Pick anything below to start!` },
+  { emoji: '🔢', title: 'Counting', target: '#mainNav button[data-screen="counting"]',
+    body: `Learn to count in Korean. Tap a card to hear it!` },
+  { emoji: '🥋', title: 'Poomsae', target: '#mainNav button[data-screen="poomsae"]',
+    body: `Learn the names of your forms.` },
+  { emoji: '🫡', title: 'Commands', target: '#mainNav button[data-screen="commands"]',
+    body: `Words your instructor calls out in class.` },
+  { emoji: '🌟', title: 'Tenets', target: '#mainNav button[data-screen="tenets"]',
+    body: `The 5 values every student lives by.` },
+  { emoji: '🎮', title: 'Games', target: '#mainNav button[data-screen="games"]',
+    body: `Play and test what you've learned!`, cta: "Let's Go!" },
+];
+
+// Shown once, the first time the student opens the Counting tab -- explains
+// Native Korean vs. Sino-Korean and how each is actually used in class.
+const COUNTING_TOUR_STEPS = [
+  { emoji: '🔢', title: 'Two Ways to Count', target: '#countingSubnav',
+    body: `Korean has two ways to count. Let's see both!` },
+  { emoji: '🥋', title: 'Native Korean', target: '#countingSubnav .sub-pill[data-sub="native"]',
+    body: `Used to count kicks and reps in class: hana, dul, set...` },
+  { emoji: '📜', title: 'Sino-Korean', target: '#countingSubnav .sub-pill[data-sub="sino"]',
+    body: `Used to name your forms, like Il Jang.`, cta: 'Got it!' },
+];
+
+let tutorialSteps = [];
+let tutorialIndex = 0;
+let tutorialOnDone = null;
+let tutorialResizeHandler = null;
+
+function tutorialDimFullScreen(){
+  const vw = window.innerWidth, vh = window.innerHeight;
+  document.getElementById('tdimTop').style.cssText = `left:0;top:0;width:${vw}px;height:${vh}px;`;
+  document.getElementById('tdimBottom').style.cssText = `width:0;height:0;`;
+  document.getElementById('tdimLeft').style.cssText = `width:0;height:0;`;
+  document.getElementById('tdimRight').style.cssText = `width:0;height:0;`;
+  document.getElementById('tutorialRing').classList.remove('show');
+  document.getElementById('tutorialGuard').classList.remove('show');
+}
+// Tiles 4 "curtain" panels around the target's rect, leaving a bright
+// cutout (plus a glowing ring and a click-swallowing guard) right over it.
+function tutorialSpotlightOn(targetEl){
+  const r = targetEl.getBoundingClientRect();
+  const pad = 8;
+  const rx = r.left - pad, ry = r.top - pad, rw = r.width + pad * 2, rh = r.height + pad * 2;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  document.getElementById('tdimTop').style.cssText = `left:0;top:0;width:${vw}px;height:${Math.max(0, ry)}px;`;
+  document.getElementById('tdimBottom').style.cssText = `left:0;top:${ry + rh}px;width:${vw}px;height:${Math.max(0, vh - (ry + rh))}px;`;
+  document.getElementById('tdimLeft').style.cssText = `left:0;top:${ry}px;width:${Math.max(0, rx)}px;height:${rh}px;`;
+  document.getElementById('tdimRight').style.cssText = `left:${rx + rw}px;top:${ry}px;width:${Math.max(0, vw - (rx + rw))}px;height:${rh}px;`;
+  const ring = document.getElementById('tutorialRing');
+  ring.style.cssText = `left:${rx}px;top:${ry}px;width:${rw}px;height:${rh}px;`;
+  ring.classList.add('show');
+  const guard = document.getElementById('tutorialGuard');
+  guard.style.cssText = `left:${rx}px;top:${ry}px;width:${rw}px;height:${rh}px;`;
+  guard.classList.add('show');
+  return { rx, ry, rw, rh };
+}
+// Anchors the popup card beside the spotlighted rect (below if there's
+// room, otherwise above), clamped to stay on-screen, with its arrow lined
+// up with the target's center. With no spot, the card is just centered.
+function tutorialPositionCard(spot){
+  const box = document.getElementById('tutorialContent');
+  const arrow = document.getElementById('tutorialArrow');
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const boxRect = box.getBoundingClientRect();
+  if (!spot){
+    box.style.left = Math.round((vw - boxRect.width) / 2) + 'px';
+    box.style.top = Math.round((vh - boxRect.height) / 2) + 'px';
+    if (arrow) arrow.classList.remove('show');
+    return;
+  }
+  const gap = 14;
+  const spaceBelow = vh - (spot.ry + spot.rh);
+  const spaceAbove = spot.ry;
+  const placeBelow = spaceBelow >= boxRect.height + gap || spaceBelow >= spaceAbove;
+  let top = placeBelow ? (spot.ry + spot.rh + gap) : (spot.ry - boxRect.height - gap);
+  top = Math.max(10, Math.min(top, vh - boxRect.height - 10));
+  let left = spot.rx + spot.rw / 2 - boxRect.width / 2;
+  left = Math.max(12, Math.min(left, vw - boxRect.width - 12));
+  box.style.left = left + 'px';
+  box.style.top = top + 'px';
+  if (arrow){
+    arrow.className = 'tutorial-arrow show ' + (placeBelow ? 'arrow-up' : 'arrow-down');
+    const arrowLeft = Math.max(16, Math.min(spot.rx + spot.rw / 2 - left - 8, boxRect.width - 32));
+    arrow.style.left = arrowLeft + 'px';
+  }
+}
+function tutorialLayout(){
+  const step = tutorialSteps[tutorialIndex];
+  const targetEl = step.target ? document.querySelector(step.target) : null;
+  const spot = targetEl ? tutorialSpotlightOn(targetEl) : (tutorialDimFullScreen(), null);
+  tutorialPositionCard(spot);
+}
+function renderTutorialStep(){
+  const step = tutorialSteps[tutorialIndex];
+  const isLast = tutorialIndex === tutorialSteps.length - 1;
+  const dots = tutorialSteps.map((_, i) =>
+    `<span class="tutorial-dot${i === tutorialIndex ? ' active' : ''}"></span>`).join('');
+  const content = document.getElementById('tutorialContent');
+  content.innerHTML = `
+    <div class="tutorial-arrow" id="tutorialArrow"></div>
+    <div class="tutorial-narrator"><span class="tutorial-narrator-face">🐯🥋</span><span class="tutorial-narrator-name">Coach Tiger says</span></div>
+    <div class="tutorial-emoji">${step.emoji}</div>
+    <h3>${step.title}</h3>
+    <p class="tutorial-body">${step.body}</p>
+    <div class="tutorial-dots">${dots}</div>
+    <button class="tutorial-next-btn" id="tutorialNextBtn">${isLast ? (step.cta || 'Done!') : 'Next →'}</button>`;
+  document.getElementById('tutorialNextBtn').addEventListener('click', advanceTutorial);
+  const targetEl = step.target ? document.querySelector(step.target) : null;
+  if (targetEl) targetEl.scrollIntoView({ block: 'nearest', inline: 'center' });
+  requestAnimationFrame(tutorialLayout);
+}
+function advanceTutorial(){
+  tutorialIndex++;
+  if (tutorialIndex >= tutorialSteps.length) closeTutorial();
+  else renderTutorialStep();
+}
+function closeTutorial(){
+  document.getElementById('tutorialOverlay').classList.remove('open');
+  if (tutorialResizeHandler){ window.removeEventListener('resize', tutorialResizeHandler); tutorialResizeHandler = null; }
+  const done = tutorialOnDone;
+  tutorialOnDone = null;
+  if (done) done();
+}
+function showTutorial(steps, onDone){
+  tutorialSteps = steps;
+  tutorialIndex = 0;
+  tutorialOnDone = onDone;
+  document.getElementById('tutorialOverlay').classList.add('open');
+  renderTutorialStep();
+  tutorialResizeHandler = () => tutorialLayout();
+  window.addEventListener('resize', tutorialResizeHandler);
+}
+// "?" buttons let anyone replay either tour on demand, any time -- separate
+// from the once-ever auto-triggers above.
+document.getElementById('helpBtn').addEventListener('click', () => {
+  showTutorial(MAIN_TOUR_STEPS, () => setOnboardingSeen(true));
+});
+document.getElementById('countingHelpBtn').addEventListener('click', () => {
+  showTutorial(COUNTING_TOUR_STEPS, () => setCountingTourSeen(true));
+});
+
+/* ======================= GAME INTRO POPUP ======================= */
+// A quick "ready, set, go" pep talk shown every time a game session starts
+// (a fresh category, or Play Again) -- not just the first time. Reuses the
+// same overlay/dim/box pieces as the tutorials above (always centered, no
+// spotlight target), but with its own one-off render instead of the
+// multi-step engine, since the Start button here behaves differently: it
+// starts out plain/muted and only lights up a second later, to draw a
+// young player's eye to it once they've had a moment to read.
+function showGameIntroPopup(onDone){
+  tutorialDimFullScreen();
+  const content = document.getElementById('tutorialContent');
+  content.innerHTML = `
+    <div class="tutorial-arrow" id="tutorialArrow"></div>
+    <div class="tutorial-narrator"><span class="tutorial-narrator-face">🐯🥋</span><span class="tutorial-narrator-name">Coach Tiger says</span></div>
+    <div class="tutorial-emoji">🎧</div>
+    <h3>Ready, Set, Go!</h3>
+    <p class="tutorial-body">Listen to the word, then pick the matching answer.</p>
+    <p class="tutorial-body" style="margin-top:-8px;">You've got this -- have fun! 🌟</p>
+    <button class="tutorial-next-btn game-intro-btn" id="gameIntroStartBtn">Start!</button>`;
+  document.getElementById('tutorialOverlay').classList.add('open');
+  const relayout = () => { tutorialDimFullScreen(); tutorialPositionCard(null); };
+  requestAnimationFrame(relayout);
+  window.addEventListener('resize', relayout);
+  const startBtn = document.getElementById('gameIntroStartBtn');
+  const glowTimer = setTimeout(() => startBtn.classList.add('ready'), 3000);
+  startBtn.addEventListener('click', () => {
+    clearTimeout(glowTimer);
+    window.removeEventListener('resize', relayout);
+    document.getElementById('tutorialOverlay').classList.remove('open');
+    onDone();
+  });
+}
+
+/* ======================= NAV ======================= */
+const navButtons = document.querySelectorAll('#mainNav button');
+const screens = document.querySelectorAll('.screen');
+function showScreen(name){
+  screens.forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+  navButtons.forEach(b => b.classList.toggle('active', b.dataset.screen === name));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (name === 'counting' && !isCountingTourSeen()) {
+    showTutorial(COUNTING_TOUR_STEPS, () => setCountingTourSeen(true));
+  }
+}
+navButtons.forEach(b => b.addEventListener('click', () => showScreen(b.dataset.screen)));
+document.querySelectorAll('.menu-card[data-goto]').forEach(c => c.addEventListener('click', () => showScreen(c.dataset.goto)));
+
+const HOME_GREETINGS = [
+  "Annyeong! Ready to practice today?",
+  "Welcome back, Color Belt! Let's get moving.",
+  "Let's sharpen your Korean today, one word at a time.",
+  "Pick any section below -- there's nothing to unlock!",
+];
+document.getElementById('homeGreeting').textContent = HOME_GREETINGS[Math.floor(Math.random() * HOME_GREETINGS.length)];
+
+/* ======================= WORD CARD (shared by Counting/Poomsae/Commands) ======================= */
+// Renders one word's full learning card: badge, hangul/roman/phonetic,
+// syllable-tap row, meaning, extra note (mnemonic/desc), examples, an
+// optional "said quickly in class" abbreviation callout, and the
+// Listen / Rate My Pronunciation row. Used for every item on the
+// Counting/Poomsae/Commands/Tenets screens.
+function renderWordCard(term){
+  const syllables = getSyllables(term) || getPoomsaeChunks(term);
+  const syllableRowHtml = syllables ? `
+      <div class="syllable-row">
+        ${syllables.map((syl, i) => `<button class="syllable-btn" data-action="speak-syll" data-hangul="${syl.speakHangul}">${syl.roman}</button>${i < syllables.length - 1 ? '<span class="syllable-sep">-</span>' : ''}`).join('')}
+      </div>` : '';
+  let badgeHtml = '';
+  if (term.category === 'number' || term.category === 'sinoNumber' || term.category === 'poomsae' || term.category === 'tenet') badgeHtml = `<div class="num-badge">#${term.num}</div>`;
+  else if (term.emoji) badgeHtml = `<div class="emoji-badge">${term.emoji}</div>`;
+  const extra = term.mnemonic || term.shortDef || term.desc || '';
+  const examplesHtml = term.examples ? `
+      <div class="examples-box">
+        <div class="examples-label">What it looks like</div>
+        <ul class="examples-list">${term.examples.map(ex => `<li>${ex}</li>`).join('')}</ul>
+      </div>` : '';
+  const abbrevHtml = term.abbrev ? `
+      <div class="abbrev-note">
+        <div class="abbrev-label">Heads up</div>
+        <p>${term.abbrev.note}</p>
+      </div>` : '';
+  return `
+    <div class="word-card" data-term="${term.id}">
+      ${badgeHtml}
+      <div class="hangul-xl">${term.hangul}</div>
+      <div class="roman-lg">${term.roman}</div>
+      ${term.phonetic ? `<div class="phonetic-lg">"${term.phonetic}"</div>` : ''}
+      ${syllableRowHtml}
+      <div class="meaning-lg">${meaningTextFor(term)}</div>
+      ${extra ? `<div class="extra-note">${extra}</div>` : ''}
+      ${examplesHtml}
+      ${abbrevHtml}
+      <div class="audio-row">
+        <button class="audio-btn" data-action="listen" data-term="${term.id}">🔊 Listen</button>
+      </div>
+    </div>`;
+}
+// Single delegated handler shared by every container that renders word cards
+// (Counting/Poomsae/Commands lists) -- avoids id collisions across many
+// cards on screen at once.
+function wireWordCardActions(container){
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    if (action === 'speak-syll'){ speak(btn.dataset.hangul); return; }
+    const term = TERMS[btn.dataset.term];
+    if (!term) return;
+    if (action === 'listen') speakTerm(term);
+  });
+}
+
+/* ======================= COUNTING SCREEN ======================= */
+let countingSub = 'native';
+function renderCounting(){
+  const area = document.getElementById('countingArea');
+  const list = countingSub === 'native' ? RAW.number : RAW.sinoNumber;
+  area.innerHTML = list.map(item => renderWordCard(TERMS[item.id])).join('');
+}
+document.querySelectorAll('#countingSubnav .sub-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#countingSubnav .sub-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    countingSub = btn.dataset.sub;
+    renderCounting();
+  });
+});
+wireWordCardActions(document.getElementById('countingArea'));
+renderCounting();
+
+/* ======================= POOMSAE SCREEN ======================= */
+function renderPoomsae(){
+  document.getElementById('poomsaeArea').innerHTML = RAW.poomsae.map(item => renderWordCard(TERMS[item.id])).join('');
+}
+wireWordCardActions(document.getElementById('poomsaeArea'));
+renderPoomsae();
+
+/* ======================= COMMANDS SCREEN ======================= */
+function renderCommands(){
+  document.getElementById('commandsArea').innerHTML = RAW.command.map(item => renderWordCard(TERMS[item.id])).join('');
+}
+wireWordCardActions(document.getElementById('commandsArea'));
+renderCommands();
+
+/* ======================= 5 TENETS SCREEN ======================= */
+function renderTenets(){
+  document.getElementById('tenetsArea').innerHTML = RAW.tenet.map(item => renderWordCard(TERMS[item.id])).join('');
+}
+wireWordCardActions(document.getElementById('tenetsArea'));
+renderTenets();
+
+/* ======================= GAMES ======================= */
+// One mechanic: Match the Meaning -- hear the word, pick the right meaning
+// from 3 choices. Each category's meanings are unique WITHIN that category
+// (so a wrong choice is never ambiguous), but Native and Sino-Korean
+// counting share meanings like "The number 1" across systems -- so they stay
+// separate game categories rather than merging, to avoid two different
+// correct-looking answers in one round.
+//
+// Rules: every word in the category is asked exactly once per pass. Only
+// one try per question. A correct answer builds a back-to-back streak with
+// scaling encouragement; a wrong answer marks the right choice and shows a hint (built
+// from that word's own `hint` field, never the hint-free meaning choices)
+// and the word comes back for ONE retry pass after the rest of the category
+// is done. The retry pass also allows only one try per question and ends
+// the game either way -- there's no third pass. The end screen reports
+// which words were solid on the first try and which needed the hint.
+// The 5 Tenets category plays differently from the others: each tenet turns
+// into TWO separate one-try questions -- "what does this Korean term mean?"
+// (translation, just like every other category) and "which definition
+// matches this tenet?" (definition, choices are the 5 tenets' definitions
+// instead of their names). All 10 questions across the 5 tenets are shuffled
+// together into one pool rather than keeping each tenet's pair back-to-back
+// -- seeing them right next to each other made the second question too easy
+// to guess from the first. Both question-items are registered into TERMS
+// like any other term so they work with the existing quiz engine unmodified
+// -- buildGameChoiceIds just needs to keep a question's decoys restricted to
+// its own `kind` (see below) so a definition question never offers tenet
+// NAMES as wrong answers, and vice versa.
+const TENET_QUIZ_POOL = [];
+RAW.tenet.forEach(t => {
+  const nameId = t.id + '-name';
+  const defId = t.id + '-def';
+  TERMS[nameId] = {
+    id: nameId, category: 'tenetQuiz', kind: 'translation', tenetId: t.id,
+    hangul: t.hangul, roman: t.roman, phonetic: t.phonetic,
+    meaning: t.meaning, hint: t.hintName,
+  };
+  TERMS[defId] = {
+    id: defId, category: 'tenetQuiz', kind: 'definition', tenetId: t.id,
+    hangul: t.hangul, roman: t.roman, phonetic: t.phonetic, tenetName: t.meaning,
+    meaning: t.shortDef, hint: t.hintDef,
+  };
+  TENET_QUIZ_POOL.push(TERMS[nameId], TERMS[defId]);
+});
+// "5 Tenets Weekly Examples" -- a SEPARATE game category (not mixed into
+// the Definitions quiz above) so its content can be swapped out wholesale
+// every week via tenet-examples.js without changing the Definitions
+// quiz's question count. There's no random sampling here: whatever's
+// currently in that file IS this week's quiz, one question per tenet that
+// has an entry, every session, in shuffled order. Reuses kind:'translation'
+// so buildGameChoiceIds' decoy filter treats all 5 as one answer-space
+// (tenet names) -- though since this pool never mixes with the Definitions
+// pool, any shared kind value would work just as well.
+const TENET_EXAMPLES_POOL = [];
+RAW.tenet.forEach(t => {
+  const entry = (typeof TENET_EXAMPLE_BANK !== 'undefined') ? TENET_EXAMPLE_BANK[t.id] : null;
+  if (!entry) return; // no example configured for this tenet this week -- just skip it
+  const exId = t.id + '-weekly-example';
+  TERMS[exId] = {
+    id: exId, category: 'tenetQuiz', kind: 'translation', tenetId: t.id,
+    roman: t.roman, meaning: t.meaning, hint: entry.hint,
+    promptText: entry.text, isExample: true,
+  };
+  TENET_EXAMPLES_POOL.push(TERMS[exId]);
+});
+const GAME_CATEGORIES = {
+  commands:      { label: '🫡 Commands',               pool: RAW.command },
+  countingNative:{ label: '🔢 Counting (Native)',       pool: RAW.number },
+  countingSino:  { label: '🧮 Counting (Sino-Korean)',  pool: RAW.sinoNumber },
+  poomsae:       { label: '🥋 Poomsae',                 pool: RAW.poomsae },
+  tenets:        { label: '🌟 5 Tenets Definitions',    pool: TENET_QUIZ_POOL },
+  tenetsExamples:{ label: '🌟 5 Tenets Weekly Examples', pool: TENET_EXAMPLES_POOL },
+};
+function shuffleArr(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function streakEncouragement(streak){
+  if (streak >= 5) return `🔥 Amazing! ${streak} in a row!`;
+  if (streak === 4) return "You're on fire!";
+  if (streak === 3) return 'Great job! Keep it up!';
+  if (streak === 2) return 'Nice, two in a row!';
+  return "🎉 That's right!";
+}
+// A quick, bright upward sparkle -- separate from the "correct answer"
+// congrats chime (both play together, not instead of each other), timed
+// to land with the confetti burst itself rather than the round outcome.
+// Kept quiet (low peak gain) so it layers in as an accent, not a clash.
+function playConfettiSparkle(){
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [1046.5, 1318.5, 1568.0, 1864.7].forEach((freq, i) => playTone(ctx, freq, now + i * 0.045, 0.16, 0.07));
+}
+// Lightweight DOM-based confetti (no canvas/physics) -- a correct answer
+// shoots a burst up from both the bottom-left and bottom-right corners.
+// Each piece is a plain div animated via CSS custom properties and removed
+// on animationend so nothing builds up in the DOM.
+const CONFETTI_COLORS = ['#fb8500', '#ffb703', '#2a9d8f', '#e63946', '#7b2cbf', '#4361ee', '#ffffff'];
+function fireConfetti(){
+  playConfettiSparkle();
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const burstHeight = Math.min(vh * 0.6, 480);
+  const origins = [{ x: 14, dir: 1 }, { x: vw - 14, dir: -1 }];
+  origins.forEach(origin => {
+    for (let i = 0; i < 16; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const tx = origin.dir * (40 + Math.random() * 160);
+      const ty = -(burstHeight * (0.5 + Math.random() * 0.6));
+      const rot = Math.round(Math.random() * 720 - 360);
+      piece.style.left = origin.x + 'px';
+      piece.style.setProperty('--tx', tx + 'px');
+      piece.style.setProperty('--ty', ty + 'px');
+      piece.style.setProperty('--rot', rot + 'deg');
+      piece.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+      piece.style.animationDelay = Math.round(Math.random() * 120) + 'ms';
+      document.body.appendChild(piece);
+      piece.addEventListener('animationend', () => piece.remove());
+    }
+  });
+}
+
+/* --- Shared game-session state & queue engine --- */
+let gameCategoryKey = null;
+let gamePool = [];
+let gamePhase = 1;              // 1 = first pass through every word once, 2 = retry pass for missed words only
+let gameQueue = [];             // remaining term ids for the CURRENT phase
+let gameStruggled = new Set();  // ids that were ever wrong in phase 1 -- final "struggled" list for the report
+let gameCurrentTargetId = null;
+let gameRoundLocked = false;    // true once this round's one allowed try has been used
+let gameStreak = 0;             // correct answers in a row, resets to 0 on a miss
+let gameBestStreak = 0;         // highest streak reached this session -- stays on screen even after a miss resets gameStreak
+let gameQuestionIndex = 0;      // 1-based count of questions shown so far this session
+let gameTotalQuestions = 0;     // grows once when phase 2 (the retry pass) begins
+let gameIntroPending = false;   // true from the moment a fresh session's quiz screen renders
+                                 // until the "Ready, Set, Go!" popup's Start button is pressed --
+                                 // keeps the very first round's auto-play/unlock from firing
+                                 // while that popup is still covering the screen.
+
+/* --- Pause / resume: a single global saved-game slot --- */
+const PAUSED_GAME_KEY = 'mteam_kr_paused_game_v1';
+function savePausedGame(data){
+  try { localStorage.setItem(PAUSED_GAME_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function getPausedGame(){
+  try {
+    const raw = localStorage.getItem(PAUSED_GAME_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function clearPausedGame(){
+  try { localStorage.removeItem(PAUSED_GAME_KEY); } catch (e) {}
+}
+// Pausing before answering re-asks that same question on resume. Pausing after
+// answering moves on to the next one, since the answered word has already left
+// the queue (so the question count must not step back in that case).
+function pauseGame(){
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  savePausedGame({
+    catKey: gameCategoryKey,
+    phase: gamePhase,
+    queue: gameQueue.slice(),
+    struggled: [...gameStruggled],
+    streak: gameStreak,
+    bestStreak: gameBestStreak,
+    questionIndex: gameRoundLocked ? gameQuestionIndex : gameQuestionIndex - 1,
+    totalQuestions: gameTotalQuestions,
+  });
+  renderGameCategoryPicker();
+}
+function resumeGame(){
+  const saved = getPausedGame();
+  if (!saved || !GAME_CATEGORIES[saved.catKey]) { clearPausedGame(); return; }
+  gameCategoryKey = saved.catKey;
+  gamePool = GAME_CATEGORIES[saved.catKey].pool;
+  gamePhase = saved.phase;
+  gameQueue = saved.queue.slice();
+  gameStruggled = new Set(saved.struggled);
+  gameStreak = saved.streak;
+  gameBestStreak = saved.bestStreak;
+  gameQuestionIndex = saved.questionIndex;
+  gameTotalQuestions = saved.totalQuestions;
+  clearPausedGame();
+  gameIntroPending = false; // jump straight back in, no re-shown pep talk popup
+  advanceGameQueue(); // also covers pausing after the last answer, when no words are left
+}
+// "Resume your game" banner shown on both game-picker screens whenever a
+// paused session is waiting.
+function pausedGameBannerHtml(){
+  const saved = getPausedGame();
+  if (!saved || !GAME_CATEGORIES[saved.catKey]) return '';
+  const label = GAME_CATEGORIES[saved.catKey].label;
+  return `
+    <div class="resume-game-banner">
+      <span class="rg-emoji">⏸️</span>
+      <span class="rg-text">You paused a ${label} game -- pick up right where you left off!</span>
+      <button id="resumeGameBtn">▶ Resume</button>
+    </div>`;
+}
+function wireResumeBanner(area){
+  const btn = area.querySelector('#resumeGameBtn');
+  if (btn) btn.addEventListener('click', resumeGame);
+}
+
+// Top-level Games picker -- currently just one game type (Matching Quiz),
+// but kept as its own screen/object so more game types can be added later
+// without reshuffling the category-picker layer underneath it.
+const GAME_TYPES = {
+  matching: { emoji: '🧩', label: 'Matching Quiz' },
+};
+function renderGameTypePicker(){
+  const area = document.getElementById('gamesArea');
+  area.innerHTML = `
+    ${pausedGameBannerHtml()}
+    <div class="game-cat-grid">
+      ${Object.entries(GAME_TYPES).map(([key, type]) => `
+        <div class="game-cat-card" data-type="${key}">
+          <span class="emoji">${type.emoji}</span>
+          <h3>${type.label}</h3>
+        </div>`).join('')}
+    </div>`;
+  area.querySelectorAll('.game-cat-card').forEach(card => {
+    card.addEventListener('click', () => {
+      if (card.dataset.type === 'matching') renderGameCategoryPicker();
+    });
+  });
+  wireResumeBanner(area);
+}
+function renderGameCategoryPicker(){
+  const area = document.getElementById('gamesArea');
+  // Skip any category with an empty pool -- e.g. "5 Tenets Weekly
+  // Examples" if tenet-examples.js is missing or momentarily has no
+  // entries. Every other category always has a fixed, non-empty pool, so
+  // this only ever matters for that one.
+  const visibleCategories = Object.entries(GAME_CATEGORIES).filter(([, cat]) => cat.pool.length > 0);
+  area.innerHTML = `
+    <button class="ghost-btn game-back-btn" id="gameTypeBackBtn">⬅ Back</button>
+    ${pausedGameBannerHtml()}
+    <div class="game-cat-grid">
+      ${visibleCategories.map(([key, cat]) => `
+        <div class="game-cat-card" data-cat="${key}">
+          <span class="emoji">${cat.label.split(' ')[0]}</span>
+          <h3>${cat.label.replace(/^\S+\s/, '')}</h3>
+        </div>`).join('')}
+    </div>`;
+  area.querySelectorAll('.game-cat-card').forEach(card => {
+    card.addEventListener('click', () => startGameSession(card.dataset.cat));
+  });
+  document.getElementById('gameTypeBackBtn').addEventListener('click', renderGameTypePicker);
+  wireResumeBanner(area);
+}
+function endGame(){
+  renderGameCategoryPicker();
+}
+// Builds the first-pass question order. Every category just shuffles its
+// pool -- except Tenets, where each tenet's translation question must stay
+// immediately before its own definition question (the pairs are shuffled,
+// not the two questions within a pair).
+function buildFirstPassQueue(pool){
+  return shuffleArr(pool.map(t => t.id));
+}
+// Tenets gets a freshly-assembled pool each session (the fixed 10 name/def
+// questions plus one randomly-picked example per tenet); every other
+// category just uses its fixed, unchanging pool.
+function startGameSession(catKey){
+  gameCategoryKey = catKey;
+  gamePool = GAME_CATEGORIES[catKey].pool;
+  gamePhase = 1;
+  gameQueue = buildFirstPassQueue(gamePool);
+  gameStruggled = new Set();
+  gameStreak = 0;
+  gameBestStreak = 0;
+  gameQuestionIndex = 0;
+  gameTotalQuestions = gamePool.length;
+  clearPausedGame();
+  // Render the real quiz screen FIRST, then show the "Ready, Set, Go!"
+  // popup on top of it (not over the stale category-card list behind it).
+  // gameIntroPending holds off this first round's auto-play/unlock until
+  // Start is actually pressed.
+  gameIntroPending = true;
+  renderCurrentRound();
+  showGameIntroPopup(() => {
+    gameIntroPending = false;
+    playCurrentRoundAudio();
+  });
+}
+// Decoys always come from the SAME kind as the target -- a translation
+// question (Korean -> tenet name) never offers a definition as a wrong
+// answer, and vice versa. Every non-Tenets item has `kind === undefined`,
+// so the kind filter is a no-op there (decoys still come from the whole
+// pool). Also de-duplicates by the actual answer TEXT, not just by id, as
+// a safety net against two items ever rendering identical-looking choices.
+function buildGameChoiceIds(targetId){
+  const target = TERMS[targetId];
+  const targetKind = target.kind;
+  const targetAnswer = gameAnswerTextFor(target);
+  const seenAnswers = new Set([targetAnswer]);
+  const candidates = shuffleArr(gamePool.filter(t => t.id !== targetId && t.kind === targetKind));
+  const decoys = [];
+  for (const t of candidates){
+    const answer = gameAnswerTextFor(t);
+    if (seenAnswers.has(answer)) continue;
+    seenAnswers.add(answer);
+    decoys.push(t);
+    if (decoys.length === 2) break;
+  }
+  return shuffleArr([targetId, ...decoys.map(t => t.id)]);
+}
+// `showPhaseBanner` is only true while an actual round is on screen -- the
+// reveal/perfect/report screens render after gamePhase may have already
+// moved on, so showing "second try" there would be stale.
+function gameStreakInnerHtml(){
+  return `
+    ${gameStreak > 0 ? `🔥 Streak: ${gameStreak}` : ''}
+    ${gameBestStreak > 0 ? `<span class="best-streak">🏆 Best: ${gameBestStreak}</span>` : ''}
+  `;
+}
+function gameHeaderHtml(inRound){
+  const phaseNote = (inRound && gamePhase === 2) ? '<div class="phase2-banner">🔁 Second try -- these are the words we\'re coming back to!</div>' : '';
+  const counterText = `Question ${Math.min(gameQuestionIndex, gameTotalQuestions)} of ${gameTotalQuestions}`;
+  const pauseBtnHtml = inRound ? `<button class="pause-game-btn" id="pauseGameBtn">⏸ Pause</button>` : '';
+  return `
+    <div class="game-header">
+      <div class="game-head-row">
+        <span class="game-title">🎯 ${GAME_CATEGORIES[gameCategoryKey].label}</span>
+        <span class="game-counter">${counterText}</span>
+      </div>
+      <div class="game-head-row">
+        <span class="game-streak">${gameStreakInnerHtml()}</span>
+        <div class="game-head-btns">
+          ${pauseBtnHtml}
+          <button class="exit-game-btn" id="exitGameBtn">🏁 End Game</button>
+        </div>
+      </div>
+    </div>
+    ${phaseNote}`;
+}
+function wireGameHeader(area){
+  document.getElementById('exitGameBtn').addEventListener('click', endGame);
+  const pauseBtn = document.getElementById('pauseGameBtn');
+  if (pauseBtn) pauseBtn.addEventListener('click', pauseGame);
+}
+// A wrong answer updates gameStreak/gameBestStreak but, unlike a correct
+// answer, doesn't trigger a full screen re-render (the choices/hint stay on
+// screen in place) -- so the header's streak display needs a direct nudge
+// or it would keep showing the pre-answer streak until the next round.
+function updateGameStreakDisplay(){
+  const el = document.querySelector('.game-streak');
+  if (el) el.innerHTML = gameStreakInnerHtml();
+}
+// Called once the round's one allowed try resolves. Both outcomes stay on
+// the same quiz screen -- no separate reveal page -- and just drop a Next
+// button in below the (now-disabled) choices once the player is ready to
+// move on.
+function resolveGameRound(success, term){
+  if (gameRoundLocked) return;
+  gameRoundLocked = true;
+  revealQuizWord();
+  const id = gameCurrentTargetId;
+  gameQueue.shift();
+  if (success){
+    gameStreak++;
+    if (gameStreak > gameBestStreak) gameBestStreak = gameStreak;
+    updateGameStreakDisplay();
+    playCongratsChime();
+    fireConfetti();
+    showGameRoundFeedback(streakEncouragement(gameStreak), true);
+    showGameNextButton();
+  } else {
+    if (gamePhase === 1) gameStruggled.add(id);
+    gameStreak = 0;
+    updateGameStreakDisplay();
+    playBuzzTone();
+    const rightBtn = document.querySelector(`#choiceList .choice-btn[data-id="${id}"]`);
+    if (rightBtn) rightBtn.classList.add('correct');
+    showGameRoundFeedback(`Not quite! The answer is: ${gameAnswerTextFor(term)}`, false);
+    showGameNextButton(term.hint);
+  }
+}
+// Drops the Next button in below the (now-disabled) choice list so the
+// player can move on when ready, without ever leaving the quiz screen. On a
+// miss, an optional hint card renders directly above that Next button.
+function showGameNextButton(hintText){
+  const after = document.getElementById('afterRoundArea');
+  if (!after) return;
+  const hintHtml = hintText ? `
+    <div class="hint-card">
+      <div class="hint-label">Hint</div>
+      <div class="hint-text">${hintText}</div>
+    </div>` : '';
+  after.innerHTML = `${hintHtml}<button class="next-round-btn" id="nextRoundBtn">Next ➜</button>`;
+  document.getElementById('nextRoundBtn').addEventListener('click', advanceGameQueue);
+}
+function showGameRoundFeedback(msg, isCorrect){
+  const fb = document.getElementById('roundFeedback');
+  if (!fb) return;
+  fb.textContent = msg;
+  fb.style.color = isCorrect ? 'var(--green)' : 'var(--blue-light)';
+}
+// Moves past the just-resolved word: renders the next round if the current
+// phase still has words left, otherwise transitions into phase 2 (if
+// anything was missed) or shows the end screen.
+function advanceGameQueue(){
+  if (gameQueue.length){ renderCurrentRound(); return; }
+  if (gamePhase === 1 && gameStruggled.size > 0){
+    gamePhase = 2;
+    gameQueue = shuffleArr([...gameStruggled]);
+    gameTotalQuestions = gamePool.length + gameStruggled.size;
+    renderCurrentRound();
+  } else if (gameStruggled.size === 0){
+    renderGamePerfectEnd();
+  } else {
+    renderGameReport();
+  }
+}
+function renderCurrentRound(){
+  gameRoundLocked = false;
+  gameCurrentTargetId = gameQueue[0];
+  gameQuestionIndex++;
+  renderQuizRound();
+}
+// Groups gamePool ids for the end-of-game report. For every normal category
+// this is just one group per id (unchanged behavior). For Tenets, a
+// translation id and its paired definition id share a `tenetId` and collapse
+// into a single group/chip, so the same tenet isn't shown (or double-
+// counted) twice.
+function reportGroups(){
+  const map = new Map();
+  gamePool.forEach(t => {
+    const key = t.tenetId || t.id;
+    if (!map.has(key)) map.set(key, { label: t.roman, ids: [] });
+    map.get(key).ids.push(t.id);
+  });
+  return [...map.values()];
+}
+function renderGamePerfectEnd(){
+  const area = document.getElementById('gamesArea');
+  const chips = reportGroups().map(g => `<span class="cr-chip">${g.label}</span>`).join('');
+  area.innerHTML = `
+    ${gameHeaderHtml()}
+    <div class="game-report-head">
+      <span class="emoji">🏆🐯</span>
+      <h2>Perfect!</h2>
+      <p>You got every word right on the first try -- great job!</p>
+    </div>
+    <div class="cr-list" style="justify-content:center;margin-top:10px;">${chips}</div>
+    <div class="game-report-actions">
+      <button class="ghost-btn" id="reportHomeBtn">🏠 Home</button>
+      <button class="primary-btn" id="reportPlayAgainBtn" style="margin-top:0;">🔁 Play Again</button>
+      <button class="ghost-btn" id="reportChangeBtn">🔀 Change Category</button>
+    </div>`;
+  wireGameHeader(area);
+  wireReportActions();
+}
+function renderGameReport(){
+  const area = document.getElementById('gamesArea');
+  const groups = reportGroups();
+  const excelled = groups.filter(g => !g.ids.some(id => gameStruggled.has(id)));
+  const struggled = groups.filter(g => g.ids.some(id => gameStruggled.has(id)));
+  const chipList = (gs) => gs.length ? gs.map(g => `<span class="cr-chip">${g.label}</span>`).join('') : `<span class="cr-empty">--</span>`;
+  area.innerHTML = `
+    ${gameHeaderHtml()}
+    <div class="game-report-head">
+      <span class="emoji">🐯🎉</span>
+      <h2>Nice work!</h2>
+      <p>You made it through every word in ${GAME_CATEGORIES[gameCategoryKey].label}.</p>
+    </div>
+    <div class="challenge-results">
+      <div class="cr-col">
+        <h4>⭐ Great on these!</h4>
+        <div class="cr-list">${chipList(excelled)}</div>
+      </div>
+      <div class="cr-col">
+        <h4>💪 Keep practicing</h4>
+        <div class="cr-list">${chipList(struggled)}</div>
+      </div>
+    </div>
+    <div class="game-report-actions">
+      <button class="ghost-btn" id="reportHomeBtn">🏠 Home</button>
+      <button class="primary-btn" id="reportPlayAgainBtn" style="margin-top:0;">🔁 Play Again</button>
+      <button class="ghost-btn" id="reportChangeBtn">🔀 Change Category</button>
+    </div>`;
+  wireGameHeader(area);
+  wireReportActions();
+}
+function wireReportActions(){
+  document.getElementById('reportHomeBtn').addEventListener('click', () => showScreen('home'));
+  document.getElementById('reportPlayAgainBtn').addEventListener('click', () => startGameSession(gameCategoryKey));
+  document.getElementById('reportChangeBtn').addEventListener('click', renderGameCategoryPicker);
+}
+/* --- Match the Meaning round --- */
+// Every category renders a standard word card (Korean term -> pick the
+// meaning). The one exception is a Tenets "definition" question, which
+// already tested the Korean term in its paired "translation" question
+// right before this one -- so this card leads with the tenet's English
+// name instead (what's actually being tested now), with the Korean kept
+// underneath just for reinforcement/replay.
+function renderQuizRound(){
+  const term = TERMS[gameCurrentTargetId];
+  const choiceIds = buildGameChoiceIds(gameCurrentTargetId);
+  const area = document.getElementById('gamesArea');
+  const isDefinitionStep = term.kind === 'definition';
+  const isExampleStep = !!term.isExample;
+  // Listening questions keep the Korean word hidden until the player answers,
+  // so the only way to get it right is to hear it. "Show the word" is there
+  // for anyone who can't use sound, and revealQuizWord() also runs by itself
+  // when the audio fails. Example questions have no Korean word and no audio:
+  // the player just reads the scenario.
+  const stepLabel = isDefinitionStep ? 'Listen! Which definition matches?' : 'Listen! What does it mean?';
+  const promptCardHtml = isExampleStep ? `
+    <div class="word-card">
+      <div class="tenet-step-label">Which tenet does this show?</div>
+      <div class="example-scenario-text">${term.promptText}</div>
+    </div>` : `
+    <div class="word-card">
+      <div class="tenet-step-label">${stepLabel}</div>
+      <div class="quiz-word-hidden" id="quizWordHidden" aria-hidden="true">👂</div>
+      <div id="quizWord" hidden>
+        <div class="hangul-xl">${term.hangul}</div>
+        <div class="roman-lg">${term.roman}</div>
+        ${term.phonetic ? `<div class="phonetic-lg">"${term.phonetic}"</div>` : ''}
+      </div>
+      <div class="audio-row">
+        <button class="audio-btn" id="gameListenBtn">🔊 Listen</button>
+      </div>
+      <div class="quiz-sound-note" id="quizSoundNote" hidden>Sound isn't working right now, so read the word instead.</div>
+      <button class="show-word-btn" id="showWordBtn">Can't hear it? Show the word</button>
+    </div>`;
+  area.innerHTML = `
+    ${gameHeaderHtml(true)}
+    ${promptCardHtml}
+    <div class="choice-list" id="choiceList">
+      ${choiceIds.map(id => isExampleStep
+        ? `<button class="choice-btn unlocked" data-id="${id}">${gameAnswerTextFor(TERMS[id])}</button>`
+        : `<button class="choice-btn" data-id="${id}" disabled>${gameAnswerTextFor(TERMS[id])}</button>`
+      ).join('')}
+    </div>
+    <div class="round-feedback" id="roundFeedback"></div>
+    <div id="afterRoundArea"></div>`;
+  wireGameHeader(area);
+  const listenBtn = document.getElementById('gameListenBtn');
+  if (listenBtn) listenBtn.addEventListener('click', playQuizWord);
+  const showWordBtn = document.getElementById('showWordBtn');
+  if (showWordBtn) showWordBtn.addEventListener('click', () => { revealQuizWord(); unlockGameChoices(); });
+  area.querySelectorAll('#choiceList .choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => onQuizChoice(btn, term));
+  });
+  // Choices start disabled/dim and only unlock -- turning white with a
+  // gold/orange outline to draw the eye -- once this first, automatic
+  // read-aloud finishes. A later manual tap on "Listen" just replays the
+  // word; it doesn't re-lock the choices. While the game-intro popup is
+  // still covering the very first round of a session, this auto-play is
+  // held off until the player presses Start (see playCurrentRoundAudio).
+  // Example questions have no read-aloud at all -- there's nothing to wait
+  // on, so their choices render already clickable above, and this call is
+  // skipped for them entirely.
+  if (!gameIntroPending && !isExampleStep) playCurrentRoundAudio();
+}
+// Swaps the hidden-word placeholder for the real word.
+function revealQuizWord(){
+  const word = document.getElementById('quizWord');
+  if (!word) return; // example question, or the round already moved on
+  word.hidden = false;
+  document.getElementById('quizWordHidden').hidden = true;
+  document.getElementById('showWordBtn').hidden = true;
+}
+// Speaks the current round's word, then opens up the choices. If the audio
+// errors out, or never reports back at all (some in-app browsers), the word is
+// shown on screen instead so nobody gets stuck waiting.
+const QUIZ_AUDIO_TIMEOUT_MS = 5000;
+let quizAudioTimer = null;
+function playQuizWord(){
+  const wordEl = document.getElementById('quizWord');
+  if (!wordEl) return;
+  clearTimeout(quizAudioTimer);
+  let settled = false;
+  const settle = (failed) => {
+    // Ignore late events from a round that is no longer on screen.
+    if (settled || document.getElementById('quizWord') !== wordEl) return;
+    settled = true;
+    if (failed && !gameRoundLocked){
+      revealQuizWord();
+      document.getElementById('quizSoundNote').hidden = false;
+    }
+    unlockGameChoices();
+  };
+  if (!('speechSynthesis' in window)){ settle(true); return; }
+  quizAudioTimer = setTimeout(() => settle(true), QUIZ_AUDIO_TIMEOUT_MS);
+  speakTerm(TERMS[gameCurrentTargetId], (e) => {
+    // Tapping Listen again cancels the earlier playback; that isn't a failure.
+    const replaced = e && (e.error === 'interrupted' || e.error === 'canceled');
+    settle(!!(e && e.type === 'error' && !replaced));
+  });
+}
+// Plays (after a short beat) the word for whatever round is currently on
+// screen, then unlocks the choices once it finishes. Called either from
+// renderQuizRound directly (every normal round), or from the game-intro
+// popup's Start button (only the first round of a fresh session, which
+// renders behind that popup before Start is pressed).
+function playCurrentRoundAudio(){
+  const term = TERMS[gameCurrentTargetId];
+  if (!term) return;
+  // Example questions have no text-to-speech and their choices are already
+  // clickable from the moment the round renders (see renderQuizRound) --
+  // nothing to play or unlock here.
+  if (term.isExample) return;
+  const wordEl = document.getElementById('quizWord');
+  setTimeout(() => {
+    if (document.getElementById('quizWord') === wordEl) playQuizWord();
+  }, 200);
+}
+function unlockGameChoices(){
+  if (gameRoundLocked) return; // already answered -- a replayed word must not re-open the choices
+  const list = document.getElementById('choiceList');
+  if (!list) return; // round/game already moved on before speech finished
+  list.querySelectorAll('.choice-btn').forEach(b => {
+    if (b.classList.contains('correct') || b.classList.contains('wrong')) return;
+    b.disabled = false;
+    b.classList.add('unlocked');
+  });
+}
+function onQuizChoice(btn, term){
+  if (gameRoundLocked) return;
+  const correct = btn.dataset.id === gameCurrentTargetId;
+  document.querySelectorAll('#choiceList .choice-btn').forEach(b => {
+    b.disabled = true;
+    b.classList.remove('unlocked');
+  });
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  resolveGameRound(correct, term);
+}
+renderGameTypePicker();
+
+/* ======================= INIT ======================= */
+// Runs after everything above is already wired up. Home is the screen
+// showing by default, so this is effectively "the first time the app is
+// opened" -- shown once per device via the localStorage flag.
+if (!isOnboardingSeen()) {
+  showTutorial(MAIN_TOUR_STEPS, () => setOnboardingSeen(true));
+}
+</script>
+</body>
+</html>
