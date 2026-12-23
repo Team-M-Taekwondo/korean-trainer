@@ -185,6 +185,8 @@
      same folder. If it is missing, the This Week challenge, Story game and
      Tenet Match just don't show up. -->
 <script src="this-week.js"></script>
+<!-- The voice clips. A phrase with no clip uses the device's own voice. -->
+<script src="sounds.js"></script>
 <script>
 /* ======================= WORDS =======================
    `parts` are the sound-it-out buttons: [what the button says, what the voice
@@ -238,6 +240,7 @@ const TOPICS = {
   tenets:   { pic:'🌟', name:'5 Tenets', nav:'Tenets', goal:'Learn the 5 rules we live by!', ask:'Listen! Tap what it means.' },
 };
 const TOPIC_KEYS = Object.keys(TOPICS);
+const goalText = (k) => `${TOPICS[k].name}. ${TOPICS[k].goal}`;
 
 /* ======================= GAMES =======================
    Every question is { word?, story?, hint?, answer, choices from the same game }.
@@ -278,37 +281,57 @@ function toast(text){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hidden = true, 5000);
 }
 
-/* ======================= SPEECH ======================= */
-const RATE_KEY = 'mteam_kr_voice_rate_v1', PITCH_KEY = 'mteam_kr_voice_pitch_v1';
-const DEFAULT_RATE = 0.85, DEFAULT_PITCH = 1;
+/* ======================= SPEECH =======================
+   Plays a saved clip. If a phrase has no clip, or the clip won't play, the
+   device's own voice says it instead. */
+const RATE_KEY = 'mteam_kr_clip_speed_v1', DEFAULT_RATE = 1;
+const CLIPS = (typeof SOUNDS !== 'undefined') ? SOUNDS : {};
 const canSpeak = 'speechSynthesis' in window;
-let speaking = null; // kept so the browser can't discard it mid-word
-// Yuna is Apple's Korean voice and sounds the most natural, so use it if it's there.
-function koreanVoice(){
-  const ko = canSpeak ? speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)) : [];
-  return ko.find(v => /yuna/i.test(v.name)) || ko[0] || null;
-}
 if (canSpeak) speechSynthesis.getVoices(); // starts loading the list in Chrome
-// Calls done(failed) exactly once: when the voice finishes, when it errors, or
-// after 5 seconds if some in-app browser never reports back.
-function speak(text, done = (failed) => { if (failed) toast('No sound here. Try opening this in Safari or Chrome.'); }, lang = 'ko-KR'){
-  if (!canSpeak){ done(true); return; }
-  let settled = false, started = false;
-  const finish = (failed) => { if (settled) return; settled = true; clearTimeout(timer); done(failed); };
-  const timer = setTimeout(() => finish(!started), 5000);
-  speechSynthesis.cancel();
-  const u = speaking = new SpeechSynthesisUtterance(text);
-  u.lang = lang;
-  if (lang === 'ko-KR'){ const v = koreanVoice(); if (v) u.voice = v; }
-  u.rate = lang === 'ko-KR' ? store.get(RATE_KEY, DEFAULT_RATE) : 0.95;
-  u.pitch = store.get(PITCH_KEY, DEFAULT_PITCH);
-  u.onstart = () => started = true;
-  u.onend = () => finish(false);
-  // Being cut off by the next word is normal, not a failure.
-  u.onerror = (e) => finish(e.error !== 'interrupted' && e.error !== 'canceled');
-  speechSynthesis.speak(u);
+const player = new Audio();
+let turn = 0, talkTimer, speaking; // speaking is kept so the browser can't discard it mid-word
+function hush(){
+  turn++; // anything still talking no longer counts
+  clearTimeout(talkTimer);
+  player.pause();
+  if (canSpeak) speechSynthesis.cancel();
 }
-const hush = () => { if (canSpeak) speechSynthesis.cancel(); };
+// Calls done(failed) once: when the voice finishes, when it can't play, or after
+// 5 seconds if the browser never reports back. Not called if something else is
+// said first.
+function speak(text, done = (failed) => { if (failed) toast('No sound here. Try opening this in Safari or Chrome.'); }, lang = 'ko-KR'){
+  hush();
+  const mine = turn;
+  let started = false;
+  const finish = (failed) => { if (mine === turn){ if (failed) hush(); else { turn++; clearTimeout(talkTimer); } done(failed); } };
+  talkTimer = setTimeout(() => { if (started) { if (mine === turn) done(false); } else finish(true); }, 5000);
+  const rate = store.get(RATE_KEY, DEFAULT_RATE);
+  let usedDevice = false;
+  const deviceVoice = () => {
+    if (mine !== turn || usedDevice) return;
+    usedDevice = true;
+    if (!canSpeak) return finish(true);
+    const u = speaking = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = rate * .85;
+    const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith(lang.slice(0, 2)));
+    if (lang === 'ko-KR' && voices.length) u.voice = voices.find(v => /yuna/i.test(v.name)) || voices[0];
+    u.onstart = () => started = true;
+    u.onend = () => finish(false);
+    u.onerror = () => finish(true);
+    speechSynthesis.speak(u);
+  };
+  if (!CLIPS[text]) return deviceVoice();
+  player.onplaying = () => { if (mine === turn) started = true; };
+  player.onended = () => finish(false);
+  player.onerror = deviceVoice;
+  player.src = 'sounds/' + CLIPS[text];
+  player.defaultPlaybackRate = player.playbackRate = rate;
+  const playing = player.play();
+  if (playing) playing.catch(deviceVoice);
+}
+// Fetches clips ahead of time so a game doesn't wait on the network.
+const warmUp = (texts) => texts.forEach(t => { if (CLIPS[t]) fetch('sounds/' + CLIPS[t]).catch(() => {}); });
 
 /* ======================= SOUND EFFECTS ======================= */
 let audio;
@@ -423,6 +446,7 @@ function startGame(key){
   game = { key, queue:shuffle(GAMES[key].questions), missed:[], again:false, done:0, total:GAMES[key].questions.length };
   app.className = 'playing';
   $('#nav').hidden = true;
+  warmUp(GAMES[key].questions.map(q => q.story || q.word.hangul));
   ask();
 }
 function ask(){
@@ -558,16 +582,14 @@ function endGame(){
 
 /* ======================= VOICE SETTINGS ======================= */
 function openSettings(){
-  const box = $('#settings'), v = koreanVoice();
-  box.innerHTML = `<h2>🔊 Voice settings</h2>
-    <p class="small">${v ? `Voice: ${esc(v.name)}` : 'No Korean voice found on this device yet.'}</p>
-    <label for="rate">🐢 Speed 🐇</label><input id="rate" type="range" min="0.5" max="1.1" step="0.05" value="${store.get(RATE_KEY, DEFAULT_RATE)}">
-    <label for="pitch">Low voice / high voice</label><input id="pitch" type="range" min="0.5" max="1.5" step="0.05" value="${store.get(PITCH_KEY, DEFAULT_PITCH)}">
+  const box = $('#settings');
+  box.innerHTML = `<h2>🔊 Voice speed</h2>
+    <label for="rate">🐢 Slow to fast 🐇</label><input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="${store.get(RATE_KEY, DEFAULT_RATE)}">
     <button class="btn" data-do="test-voice">▶ Try it</button>
     <button class="btn" data-do="reset-voice">Reset</button>
-    <button class="btn" data-do="close-settings">Done</button>`;
+    <button class="btn" data-do="close-settings">Done</button>
+    <p class="small">The voice in this app is computer-made (Supertonic 3).</p>`;
   $('#rate').oninput = (e) => store.set(RATE_KEY, e.target.value);
-  $('#pitch').oninput = (e) => store.set(PITCH_KEY, e.target.value);
   if (!box.open) box.showModal();
 }
 
@@ -575,9 +597,9 @@ function openSettings(){
 const ACTIONS = {
   settings: openSettings,
   'test-voice': () => speak('안녕하세요'),
-  'reset-voice': () => { store.set(RATE_KEY, DEFAULT_RATE); store.set(PITCH_KEY, DEFAULT_PITCH); openSettings(); },
+  'reset-voice': () => { store.set(RATE_KEY, DEFAULT_RATE); openSettings(); },
   'close-settings': () => $('#settings').close(),
-  'read-goal': () => speak(`${TOPICS[view.topic].name}. ${TOPICS[view.topic].goal}`, undefined, 'en-US'),
+  'read-goal': () => speak(goalText(view.topic), undefined, 'en-US'),
   learn: () => show({ page:'learn', topic:view.topic, card:0 }),
   play: () => show({ page:'play', topic:view.topic, card:0 }),
   hear: () => { view.heard = true; $('.listen').classList.remove('pulse'); speak(WORDS[view.topic][view.card].hangul); },
