@@ -154,6 +154,17 @@
   nav b{display:block;font-size:1.55rem;line-height:1.25;}
   nav [aria-current=page]{background:var(--tint);color:var(--c);}
 
+  /* On a computer or tablet the bar sits at the top, where people look for a way back. */
+  @media (min-width:600px),(hover:hover) and (pointer:fine){
+    nav{top:0;bottom:auto;box-shadow:0 4px 16px rgba(29,53,87,.14);}
+    #app{padding:calc(var(--nav) + 12px) 16px 16px;}
+    #app.playing{padding-top:12px;}
+    .goal{border-radius:24px;margin:0 0 12px;}
+    header{border-radius:18px 18px 0 0;margin:0;} .belts{margin:0 0 14px;}
+    .move{bottom:8px;}
+    .toast{bottom:16px;}
+  }
+
   .toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav) + 10px);max-width:528px;margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;text-align:center;z-index:9;}
   dialog{border:0;border-radius:24px;padding:20px;width:min(420px,calc(100% - 32px));color:var(--ink);}
   dialog::backdrop{background:rgba(29,53,87,.6);}
@@ -206,12 +217,12 @@ const WORDS = {
     num(5,'Dasot','다섯',[['dah','다'],['suht','섯']],'In class you may hear it fast, like "dahs".'),
     num(6,'Yosot','여섯',[['yuh','여'],['suht','섯']],'In class you may hear it fast, like "yuhs".'),
     num(7,'Ilgop','일곱',[['eel','일'],['gohp','곱']]),
-    num(8,'Yodol','여덟',[['yuh','여'],['dohl','덟']]),
+    num(8,'Yodol','여덟',[['yuh','여'],['duhl','덟']]),
     num(9,'Ahop','아홉',[['ah','아'],['hohp','홉']]),
     num(10,'Yeol','열',[['yuhl','열']]),
   ],
   commands: [
-    { id:'cmd-1', roman:'Charyeot', hangul:'차렷', pic:'🫡', means:'Attention!', does:'Stand tall and still.', parts:[['chah','차'],['ryuht','렷']] },
+    { id:'cmd-1', roman:'Charyeot', hangul:'차렷', pic:'💂', means:'Attention!', does:'Stand tall and still.', parts:[['chah','차'],['ryuht','렷']] },
     { id:'cmd-2', roman:'Kyungnae', hangul:'경례', pic:'🙇', means:'Bow', does:'Bow to show respect.', parts:[['kyung','경'],['neh','녜']] },
     { id:'cmd-3', roman:'Joonbi', hangul:'준비', pic:'🧍', means:'Ready stance', does:'Get into your ready stance.', parts:[['joon','준'],['bee','비']] },
     { id:'cmd-4', roman:'Shijak', hangul:'시작', pic:'🚦', means:'Begin!', does:'Start moving!', parts:[['shee','시'],['jahk','작']] },
@@ -235,7 +246,7 @@ const WORDS = {
 /* ======================= TOPICS (in the order kids see them) ======================= */
 const TOPICS = {
   counting: { pic:'🔢', name:'Count to 10', nav:'Count', goal:'Count your kicks in Korean!', ask:'Listen! Tap the number.' },
-  commands: { pic:'🫡', name:'Class Commands', nav:'Commands', goal:'Know what to do when your coach calls it out!', ask:'Listen! Tap what it means.' },
+  commands: { pic:'📣', name:'Class Commands', nav:'Commands', goal:'Know what to do when your coach calls it out!', ask:'Listen! Tap what it means.' },
   poomsae:  { pic:'🥋', name:'Poomsae Names', nav:'Poomsae', goal:'Say the name of your form!', ask:'Listen! Tap the form.' },
   tenets:   { pic:'🌟', name:'5 Tenets', nav:'Tenets', goal:'Learn the 5 rules we live by!', ask:'Listen! Tap what it means.' },
 };
