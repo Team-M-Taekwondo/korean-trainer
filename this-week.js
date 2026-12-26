@@ -15,56 +15,56 @@
 // say the tenet's name.
 
 // Shown on the This Week button and on the finish screen.
-const WEEK_LABEL = "Week of December 21";
+const WEEK_LABEL = "Week of December 28";
 
 // Three commands to practice in the This Week challenge.
-const WEEK_COMMANDS = ["cmd-1", "cmd-2", "cmd-3"];
+const WEEK_COMMANDS = ["cmd-4", "cmd-5", "cmd-6"];
 
 // One story per tenet, used in the challenge and the Story game.
 // `hint` shows after a wrong answer.
 const TENET_EXAMPLE_BANK = {
   "tenet-1": {
-    text: "You notice a classmate struggling to carry their books, so you walk over and help without being asked.",
-    hint: "Think about treating the people around you the way you'd want to be treated -- that's the idea here.",
+    text: "You bump into someone in the hallway, so you say sorry and help them pick up their papers.",
+    hint: "Think about being kind and polite to the people around you.",
   },
   "tenet-2": {
-    text: "A cashier accidentally gives you too much change back, and you tell them right away instead of keeping it.",
-    hint: "Think about doing the right thing even when no one would notice if you didn't.",
+    text: "Your mom asks if you brushed your teeth. You didn't, so you tell her the truth and go brush them.",
+    hint: "Think about being honest, even when a little fib would be easier.",
   },
   "tenet-3": {
-    text: "You fall off your bike for the tenth time, but you get back on and keep trying anyway.",
-    hint: "Think about what it takes to keep going, even when things don't work out right away.",
+    text: "You can't tie your belt yet, so you practice a little every night. After a few weeks, you can do it.",
+    hint: "Think about sticking with something, a little at a time, until you learn it.",
   },
   "tenet-4": {
-    text: "Someone cuts in front of you in line, and you take a breath instead of yelling at them.",
-    hint: "Think about staying calm and in control of your emotions, even under pressure.",
+    text: "The cookies smell so good, and you want one right now. You wait until after dinner and don't grab any.",
+    hint: "Think about being the boss of your own hands, words, and feelings.",
   },
   "tenet-5": {
-    text: "You lose a tournament match but get right back to training the next day, even harder than before.",
-    hint: "Think about having the courage to keep going, no matter the setback.",
+    text: "You have to do your form in front of a huge crowd. Your knees shake, but you step up and do your best.",
+    hint: "Think about being brave when something feels too big or too hard.",
   },
 };
 
 // Actions for Tenet Match: 2 or more per tenet. `pic` is one emoji.
 const TENET_MATCH_ACTIONS = {
   "tenet-1": [
-    { pic: "🚪", text: "Hold the door for someone" },
-    { pic: "🙏", text: "Say please and thank you" },
+    { pic: "👋", text: "Say hello to a new classmate" },
+    { pic: "🖍️", text: "Share your crayons with a friend" },
   ],
   "tenet-2": [
-    { pic: "💵", text: "Give back extra change" },
-    { pic: "🏺", text: "Tell the truth when you break something" },
+    { pic: "🧸", text: "Turn in a lost toy you found" },
+    { pic: "🎲", text: "Play fair, even if nobody is watching" },
   ],
   "tenet-3": [
-    { pic: "🚲", text: "Practice riding a bike until you can do it" },
-    { pic: "📚", text: "Study a little every day" },
+    { pic: "🎹", text: "Practice piano every day to learn a song" },
+    { pic: "🌱", text: "Water a plant each day until it blooms" },
   ],
   "tenet-4": [
-    { pic: "😤", text: "Take a deep breath when you feel mad" },
-    { pic: "🤫", text: "Stay quiet while your coach is talking" },
+    { pic: "🎮", text: "Stop playing a game when time is up" },
+    { pic: "🪑", text: "Keep your body still when you feel wiggly" },
   ],
   "tenet-5": [
-    { pic: "🥊", text: "Face a really tough match with courage" },
-    { pic: "🦁", text: "Be brave when something feels impossible" },
+    { pic: "🥋", text: "Stand tall against a much bigger partner" },
+    { pic: "⚽", text: "Stay strong when the other team is far ahead" },
   ],
 };
