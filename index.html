@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>MTEAM Korean Trainer</title>
-<meta name="claude:search" content="A phone-first Korean learning app for kids in Taekwondo class. Pick a topic (counting, class commands, poomsae names or the 5 tenets), hear each word on a big flash card, then play a listening quiz, a story quiz or a tenet matching game. Bright, friendly and picture-led.">
+<title>Mteam Color Belt Taekwondo App</title>
+<meta name="claude:search" content="A phone-first app for color belt kids in Taekwondo class. Do the weekly homework game, or pick a topic (counting, class commands, poomsae names or the 5 tenets), hear each word on a big flash card, then play a listening quiz, a story quiz or a tenet matching game. Bright, friendly and picture-led.">
 <meta name="description" content="Learn Taekwondo Korean commands, counting, and poomsae with Team-M Taekwondo!">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TKD Korean">
+<meta name="apple-mobile-web-app-title" content="Mteam TKD">
 <meta name="theme-color" content="#1d3557">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d3557'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%A5%8B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
   [data-topic=counting]{--c:#2f6f9f;--tint:#e3f0f8;}
   [data-topic=commands]{--c:#c92a37;--tint:#fde8ea;}
   [data-topic=poomsae]{--c:#1f7a70;--tint:#dff3f0;}
-  [data-topic=tenets]{--c:#7b2cbf;--tint:#f0e5fa;}
+  [data-topic=tenets],[data-topic=homework]{--c:#7b2cbf;--tint:#f0e5fa;}
   *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;height:100%;}
   body{font:700 17px/1.35 'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);}
@@ -50,14 +50,25 @@
   .hello{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
   .hello .face{flex:none;font-size:3.4rem;line-height:1;}
   .hello h2{font-size:1.5rem;}
-  .hello p{color:var(--soft);}
-  .how{display:flex;justify-content:space-between;align-items:center;list-style:none;margin:0 0 14px;padding:10px 14px;background:#ffe2ae;border-radius:18px;}
-  .how li{display:flex;flex-direction:column;align-items:center;font-size:.95rem;}
-  .how b{font-size:1.7rem;line-height:1.2;}
-  .how .arrow{color:var(--gold-deep);font-size:1.4rem;}
   .topic{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--c);color:#fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);}
   .topic.week{background:var(--gold);color:var(--ink);}
-  .done-week{display:inline-block;background:#d8f3ee;color:var(--good);border-radius:14px;padding:6px 14px;margin:6px 0;font-size:1.15rem;}
+  .dates{font-size:1.15rem;}
+  .topic.week .tag{display:inline-block;margin-top:5px;padding:3px 12px;border-radius:12px;background:#fff;}
+  .topic.week .tag.ok{color:var(--good);}
+  .goal.week{background:var(--gold);color:var(--ink);}
+  .goal.week .dates{font-size:1.35rem;}
+  .goal.week .round-btn{background:rgba(255,255,255,.5);}
+  .hw-start{min-height:72px;font-size:1.5rem;margin-top:16px;}
+  .hw-help{margin-top:14px;}
+  .who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 14px;}
+  .who button{min-height:48px;padding:0 16px;border-radius:16px;background:var(--tint);border:3px solid transparent;font-weight:800;overflow-wrap:anywhere;}
+  .who [aria-pressed=true]{border-color:var(--c);background:var(--paper);}
+  .batches{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;}
+  .name{width:100%;min-height:54px;margin:6px 0 12px;padding:0 14px;border:3px solid var(--c);border-radius:16px;font:800 1.25rem 'Nunito',sans-serif;color:var(--ink);text-align:center;background:#fff;}
+  .oops{color:var(--bad);margin-top:10px;}
+  .proof{background:#d8f3ee;border-radius:22px;padding:14px;margin:12px 0;text-align:center;}
+  .proof .line{background:#fff;border:3px dashed var(--good);border-radius:16px;padding:12px;margin:10px 0;font-weight:800;font-size:1.1rem;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere;}
+  .proof .btn{background:var(--good);color:#fff;margin:0;}
   .topic .pic{width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:2.3rem;flex:none;}
   .topic .words{flex:1;}
   .topic h2{font-size:1.35rem;}
@@ -136,9 +147,15 @@
   .act.matched{background:#d8f3ee;border-color:var(--good);transform:none;cursor:default;}
   .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
   .tile{min-height:112px;padding:8px 2px;border-radius:20px;background:var(--c);color:#fff;font-weight:800;font-size:.9rem;line-height:1.15;box-shadow:var(--shadow);}
+  .tiles.explain{grid-template-columns:1fr;}
+  .explain .tile{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 14px;text-align:left;font-size:1.05rem;}
+  .explain .tile .pic{font-size:1.9rem;}
+  .tile small,.choice small{display:block;font-size:.92rem;font-weight:700;line-height:1.25;}
+  .glow{box-shadow:0 0 0 6px var(--gold);animation:glow 1.2s ease-in-out infinite;}
+  @keyframes glow{50%{box-shadow:0 0 0 11px rgba(255,183,3,.45);}}
+  .help{background:#fff3cf;border-radius:16px;padding:10px 14px;margin:12px 0;text-align:center;}
+  .help b{display:block;font-size:1.2rem;}
   .tile .pic{display:block;font-size:2.4rem;line-height:1.2;}
-  .tile.used{opacity:.25;box-shadow:none;transform:none;cursor:default;}
-  .tile.nope{animation:shake .35s;background:var(--bad);}
   .result{text-align:center;font-size:1.25rem;font-weight:800;margin:14px 0 10px;}
   .wide{width:100%;}
   .end{text-align:center;padding-top:10px;}
@@ -150,12 +167,13 @@
 
   /* Bottom bar: every topic is always one tap away */
   nav{position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding:6px 6px env(safe-area-inset-bottom,0px);background:var(--paper);box-shadow:0 -4px 16px rgba(29,53,87,.14);display:flex;justify-content:center;z-index:5;}
-  nav button{flex:1;max-width:110px;background:none;border-radius:16px;font-size:.82rem;font-weight:800;color:var(--soft);padding:2px 0;}
+  nav button{flex:1 1 auto;max-width:110px;background:none;border-radius:16px;font-size:.7rem;font-weight:800;color:var(--soft);padding:2px 0;}
   nav b{display:block;font-size:1.55rem;line-height:1.25;}
   nav [aria-current=page]{background:var(--tint);color:var(--c);}
 
   /* On a computer or tablet the bar sits at the top, where people look for a way back. */
   @media (min-width:600px),(hover:hover) and (pointer:fine){
+    nav button{flex:1;font-size:.82rem;}
     nav{top:0;bottom:auto;box-shadow:0 4px 16px rgba(29,53,87,.14);}
     #app{padding:calc(var(--nav) + 12px) 16px 16px;}
     #app.playing{padding-top:12px;}
@@ -180,10 +198,10 @@
     .card{padding:10px 14px 12px}.card .pic{font-size:2.6rem}.card .num{font-size:3rem}.kicks{font-size:1rem}
     .card .hangul{font-size:1.6rem;margin-top:4px}.card .roman{font-size:1.4rem}.card .means{font-size:1.3rem;margin-top:0}
     .listen{min-height:52px;margin-top:8px}.slow{margin-top:10px}.note{margin-top:8px;padding:6px 10px}.steps,.chips{margin-bottom:8px}
-    .topic{padding:10px;margin-bottom:9px}.topic .pic{width:52px;height:52px;font-size:1.9rem}.hello,.how{margin-bottom:9px}.how{padding:6px 14px}.belts{margin-bottom:9px}.hello .face{font-size:2.6rem}
+    .topic{padding:10px;margin-bottom:9px}.topic .pic{width:52px;height:52px;font-size:1.9rem}.hello{margin-bottom:9px}.belts{margin-bottom:9px}.hello .face{font-size:2.6rem}
   }
   @media (max-height:640px){.move{position:static}}
-  @media (max-width:350px){.topic .pic{width:52px;height:52px;font-size:1.9rem}.chips{gap:3px}nav button{font-size:.68rem}.tile{font-size:.82rem}}
+  @media (max-width:350px){.topic .pic{width:52px;height:52px;font-size:1.9rem}.chips{gap:3px}nav button{font-size:.6rem}.tile{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -193,8 +211,8 @@
 <dialog id="settings" aria-label="Voice settings"></dialog>
 
 <!-- Everything that changes each week lives in this one file. Keep it in the
-     same folder. If it is missing, the This Week challenge, Story game and
-     Tenet Match just don't show up. -->
+     same folder. If it is missing, Weekly Homework, the Story game and Tenet
+     Match just don't show up. -->
 <script src="this-week.js"></script>
 <!-- The voice clips. A phrase with no clip uses the device's own voice. -->
 <script src="sounds.js"></script>
@@ -251,25 +269,35 @@ const TOPICS = {
   tenets:   { pic:'🌟', name:'5 Tenets', nav:'Tenets', goal:'Learn the 5 rules we live by!', ask:'Listen! Tap what it means.' },
 };
 const TOPIC_KEYS = Object.keys(TOPICS);
+const HOMEWORK_GOAL = 'Weekly Homework. Play one game about the 5 tenets, and you are done!';
 const goalText = (k) => `${TOPICS[k].name}. ${TOPICS[k].goal}`;
 
 /* ======================= GAMES =======================
    Every question is { word?, story?, hint?, answer, choices from the same game }.
    Listening questions hide the word. Story questions are read, not heard. */
 const wordQuestion = (pool) => (w) => ({ id:w.id, pool, word:w, answer:w.means, pic:w.pic });
-const bank = (typeof TENET_EXAMPLE_BANK !== 'undefined') ? TENET_EXAMPLE_BANK : {};
+// The homework week runs Monday to Sunday, San Jose time. Next week's homework can
+// be published early: it waits in this-week.js until Monday, so kids catching up
+// on the weekend still get the right one.
+const pacificToday = () => new Intl.DateTimeFormat('en-CA', { timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+const loadedOn = pacificToday();
+const allWeeks = (typeof HOMEWORK_WEEKS !== 'undefined') ? HOMEWORK_WEEKS.slice().sort((a, b) => a.start < b.start ? -1 : 1) : [];
+const week = allWeeks.filter(w => w.start <= loadedOn).pop() || allWeeks[0];
+const monthDay = (daysIn) => { const d = new Date(week.start + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + daysIn); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+// Same format as the Homework Assignments page in Slack: Monday to Thursday.
+const weekDates = week ? week.dates || `${monthDay(0)} to ${monthDay(3)}` : '';
+const bank = week ? week.stories : {};
 const GAMES = {};
 TOPIC_KEYS.forEach(k => GAMES[k] = { topic:k, pic:'👂', name:'Listening game', how:'Hear the word. Tap the match.', questions:WORDS[k].map(wordQuestion(k)) });
 GAMES.stories = { topic:'tenets', pic:'💭', name:'Story game', how:'Read it. Tap the tenet.', questions:WORDS.tenets.filter(w => bank[w.id]).map(w =>
   ({ id:w.id, pool:'stories', story:bank[w.id].text, hint:bank[w.id].hint, answer:w.means, pic:w.pic, word:w })) };
-const actions = (typeof TENET_MATCH_ACTIONS !== 'undefined') ? TENET_MATCH_ACTIONS : {};
+const actions = week ? week.actions : {};
 const matchWords = WORDS.tenets.filter(w => (actions[w.id] || []).length);
 // Needs at least 3 tenets with an action to fill the screen.
 GAMES.match = { topic:'tenets', pic:'🧩', name:'Tenet Match', how:'Match the action to the tenet.', questions:matchWords.length >= 3 ? matchWords.map(wordQuestion('tenets')) : [] };
-// The weekly check-in: this week's commands by ear, plus this week's stories.
-const weekLabel = (typeof WEEK_LABEL !== 'undefined') ? WEEK_LABEL : '';
-const weekCommands = (typeof WEEK_COMMANDS !== 'undefined') ? WEEK_COMMANDS : [];
-GAMES.week = { topic:'', questions:weekLabel ? [...GAMES.commands.questions.filter(q => weekCommands.includes(q.id)), ...GAMES.stories.questions] : [] };
+// Weekly Homework is one of the games above, picked by `game` in this-week.js. To
+// add a new kind of game, give it an entry in GAMES and it can be homework too.
+const homeworkGame = week && [week.game, 'match', 'stories'].find(g => GAMES[g] && GAMES[g].questions.length);
 const gamesFor = (topic) => Object.keys(GAMES).filter(g => GAMES[g].topic === topic && GAMES[g].questions.length);
 
 /* ======================= HELPERS ======================= */
@@ -286,6 +314,26 @@ const store = {
   get(k, fallback){ try { const v = parseFloat(localStorage.getItem(k)); return Number.isFinite(v) ? v : fallback; } catch (e) { return fallback; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
 };
+
+/* ======================= HOMEWORK PLAYERS AND CODES =======================
+   Names stay on this phone. Brothers and sisters can share it: each one has
+   their own name, batch and code. The line they copy looks like
+   "Liam, Batch 6, 12/28 to 12/31, code KICK-482".
+   The code comes from the name, batch and dates, so it changes every week. */
+const PLAYERS_KEY = 'mteam_homework_players_v1', BATCHES = [6, 7, 8];
+const CODE_WORDS = ['KICK','BELT','TIGER','FOCUS','BRAVE','POWER','SPIRIT','DOJANG','FORM','TEAM'];
+let players = [], playing = 0; // players: [{ name, batch, week }], week = the last one finished
+try { const saved = JSON.parse(localStorage.getItem(PLAYERS_KEY)); if (Array.isArray(saved)) players = saved.filter(p => p && p.name && BATCHES.includes(p.batch)); } catch (e) {}
+const savePlayers = () => { try { localStorage.setItem(PLAYERS_KEY, JSON.stringify(players)); } catch (e) {} };
+const isDone = (p) => p.week === week.start;
+const plainName = (name) => name.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[^\p{L}]/gu, '');
+function homeworkCode(name, batch, dates){
+  let n = 7;
+  for (const c of `${plainName(name)}|${batch}|${dates}`) n = (n * 31 + c.codePointAt(0)) % 1000003;
+  return `${CODE_WORDS[n % 10]}-${100 + Math.floor(n / 10) % 900}`;
+}
+const resultLine = (p) => `${p.name}, Batch ${p.batch}, ${weekDates}, code ${homeworkCode(p.name, p.batch, weekDates)}`;
+
 let toastTimer;
 function toast(text){
   $('#toast').textContent = text; $('#toast').hidden = false;
@@ -370,7 +418,7 @@ function confetti(){
 }
 
 /* ======================= SCREENS ======================= */
-let view = { page:'home' }; // or { page:'learn'|'play', topic, card }
+let view = { page:'home' }; // or { page:'homework' } or { page:'learn'|'play', topic, card }
 const BELTS = ['#fff','#ffd60a','#2a9d8f','#1d3557','#e63946','#000'].map(c => `<i style="background:${c}"></i>`).join('');
 
 function show(next, fromBack){
@@ -378,7 +426,7 @@ function show(next, fromBack){
   view = next;
   app.className = '';
   $('#nav').hidden = false;
-  document.body.dataset.topic = view.topic || '';
+  document.body.dataset.topic = view.topic || view.page;
   // Lets the phone's Back button go to the previous screen instead of leaving.
   if (!fromBack) try { history.pushState(view, ''); } catch (e) {}
   draw();
@@ -387,22 +435,91 @@ function show(next, fromBack){
 addEventListener('popstate', (e) => show(e.state || { page:'home' }, true));
 
 function draw(){
-  $('#nav').innerHTML = [['home', { pic:'🏠', nav:'Home' }], ...Object.entries(TOPICS)].map(([k, t]) =>
-    `<button data-go="${k}" ${(view.topic || 'home') === k ? 'aria-current="page"' : ''}><b>${t.pic}</b>${t.nav}</button>`).join('');
-  if (view.page === 'home') drawHome(); else drawTopic();
+  const tab = (attr, pic, label, on) => `<button ${attr} ${on ? 'aria-current="page"' : ''}><b>${pic}</b>${label}</button>`;
+  $('#nav').innerHTML = tab('data-go="home"', '🏠', 'Home', view.page === 'home')
+    + (homeworkGame ? tab('data-do="homework"', '📝', 'Homework', view.page === 'homework') : '')
+    + TOPIC_KEYS.map(k => tab(`data-go="${k}"`, TOPICS[k].pic, TOPICS[k].nav, view.topic === k)).join('');
+  if (view.page === 'home') drawHome(); else if (view.page === 'homework') drawHomework(); else drawTopic();
 }
-const topBar = () => `<header><h1>🥋 MTEAM Korean Trainer</h1><button class="round-btn" data-do="settings" aria-label="Voice settings">⚙️</button></header><div class="belts">${BELTS}</div>`;
+const topBar = () => `<header><h1>🥋 Mteam Color Belt Taekwondo App</h1><button class="round-btn" data-do="settings" aria-label="Voice settings">⚙️</button></header><div class="belts">${BELTS}</div>`;
 
+// One player: "Done!" or "Do this first!". Brothers and sisters: who is done and who is next.
+const homeTags = () => players.length > 1
+  ? players.map(p => `<span class="tag ${isDone(p) ? 'ok' : ''}">${isDone(p) ? '✅' : '👉'} ${esc(p.name)}</span>`).join(' ')
+  : players.length && isDone(players[0]) ? '<p class="tag ok">✅ Done!</p>' : '<p class="tag">👉 Do this first!</p>';
 function drawHome(){
   app.innerHTML = `${topBar()}
-    <div class="hello"><span class="face">🐯</span><div><h2>Annyeong! Hi!</h2><p>Learn the Korean words you hear in Taekwondo class.</p></div></div>
-    <ol class="how" aria-label="How it works">
-      <li><b>👆</b>Pick</li><li class="arrow" aria-hidden="true">➜</li><li><b>👂</b>Listen</li><li class="arrow" aria-hidden="true">➜</li><li><b>🎮</b>Play</li>
-    </ol>
-    ${GAMES.week.questions.length ? `<button class="topic week" data-game="week"><span class="pic">🏆</span><span class="words"><h2>This week's challenge</h2><p>${GAMES.week.questions.length} quick questions!</p></span><span class="go">▶</span></button>` : ''}
+    <div class="hello"><span class="face">🐯</span><div><h2>Annyeong! Hi!</h2></div></div>
+    ${homeworkGame ? `<button class="topic week" data-do="homework"><span class="pic">📝</span><span class="words"><h2>Weekly Homework</h2><p class="dates">${esc(weekDates)}</p>${homeTags()}</span><span class="go">➜</span></button>` : ''}
     ${TOPIC_KEYS.map(k => { const t = TOPICS[k]; return `
       <button class="topic" data-go="${k}" data-topic="${k}"><span class="pic">${t.pic}</span><span class="words"><h2>${t.name}</h2><p>${t.goal}</p></span><span class="go">➜</span></button>`; }).join('')}
     <footer>Made for Team-M Taekwondo Color Belts</footer>`;
+}
+
+let nameForm = null; // the name form: { at: which player, name, batch }, or null when it is closed
+const proofHtml = (p) => `<div class="proof">
+    <p>One last step! Ask your parent to add this line to your weekly video post in Slack, so your coaches can see your hard work.</p>
+    <p class="line" id="line">${esc(resultLine(p))}</p>
+    <button class="btn wide" data-do="copy-line">📋 Copy my code</button>
+  </div>`;
+function drawHomework(){
+  const g = GAMES[homeworkGame];
+  if (!players.length && !nameForm) nameForm = { at:0, name:'', batch:0 };
+  const p = nameForm ? null : players[playing = Math.min(playing, players.length - 1)], done = p && isDone(p);
+  const who = nameForm ? `
+      <label for="player-name">What is your first name?</label>
+      <input class="name" id="player-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" value="${esc(nameForm.name)}">
+      <p id="batch-label">Which batch are you in?</p>
+      <div class="who batches" role="group" aria-labelledby="batch-label">${BATCHES.map(b => `<button data-batch="${b}" aria-pressed="${nameForm.batch === b}">${b}</button>`).join('')}</div>`
+    : `<p>Who is playing?</p>
+      <div class="who">${players.map((x, i) => `<button data-player="${i}" aria-pressed="${i === playing}">${isDone(x) ? '✅ ' : ''}${esc(x.name)}, Batch ${x.batch}</button>`).join('')}<button data-do="add-player">➕ Add</button></div>`;
+  app.innerHTML = `
+    <div class="goal week"><span class="pic">📝</span><div class="words"><h2>Weekly Homework</h2><p class="dates">${esc(weekDates)}</p></div><button class="round-btn" data-do="read-homework" aria-label="Read this to me">🔊</button></div>
+    <div class="card">
+      ${who}
+      ${done ? `<h2>🎉 Homework done, ${esc(p.name)}!</h2>${proofHtml(p)}`
+      : `<div class="pic">${g.pic}</div>
+      <div class="big means">${g.name}</div>
+      <p class="do">${g.how}</p>`}
+      <p class="oops" id="oops" role="alert" hidden></p>
+      <button class="btn ${done ? '' : 'main hw-start'} wide" data-do="start-homework">${done ? '🔁 Play again' : '▶ Start'}</button>
+      ${nameForm ? `<p class="small">Your name stays on this phone.</p>${players.length ? '<button class="link" data-do="close-form">Go back</button>' : ''}${players[nameForm.at] ? '<button class="link" data-do="remove-player">Remove this name</button>' : ''}`
+      : '<button class="link" data-do="edit-player">✏️ Fix my name or batch</button>'}
+    </div>
+    <button class="btn wide hw-help" data-go="tenets">🌟 Need help? Learn the 5 tenets</button>`;
+}
+// Keeps what was typed. Returns false, and says what is missing, if it isn't finished.
+function saveForm(){
+  const name = $('#player-name').value.replace(/[^\p{L}\p{M}' -]/gu, '').trim();
+  const missing = !plainName(name) ? 'Type your first name to start.' : !nameForm.batch ? 'Tap your batch: 6, 7 or 8.' : '';
+  if (missing){ $('#oops').textContent = missing; $('#oops').hidden = false; if (!plainName(name)) $('#player-name').focus(); return false; }
+  const twin = players.findIndex((p, i) => i !== nameForm.at && p.batch === nameForm.batch && plainName(p.name) === plainName(name));
+  if (twin >= 0) playing = twin;
+  else { players[nameForm.at] = { ...players[nameForm.at], name, batch:nameForm.batch }; playing = nameForm.at; }
+  nameForm = null;
+  savePlayers();
+  return true;
+}
+function startHomework(){
+  if (nameForm){
+    const fixing = !!players[nameForm.at];
+    if (!saveForm()) return;
+    if (fixing && isDone(players[playing])) return drawHomework(); // only the name was fixed, so show the new code
+  }
+  startGame(homeworkGame, true);
+}
+// Some in-app browsers block the clipboard, so there are two ways to copy and a way to do it by hand.
+async function copyLine(button){
+  const line = $('#line').textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(line); ok = true; } catch (e) {
+    const box = document.createElement('textarea');
+    box.value = line; box.style.cssText = 'position:fixed;top:0;opacity:0;'; box.readOnly = true;
+    document.body.append(box); box.select(); box.setSelectionRange(0, line.length);
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    box.remove();
+  }
+  button.textContent = ok ? '✅ Copied! Now paste it with your video' : 'Press and hold the line above to copy it';
 }
 
 function drawTopic(){
@@ -452,9 +569,27 @@ function playHtml(){
 /* ======================= PLAYING A GAME =======================
    Every question is asked once. Missed ones come back one more time at the end. */
 let game = null;
-function startGame(key){
-  if (key === 'match') return startMatch();
-  game = { key, queue:shuffle(GAMES[key].questions), missed:[], again:false, done:0, total:GAMES[key].questions.length };
+// 3 choices: the right one plus 2 others, in a new order. Ones already tried go last in line.
+function mix(right, all, tried = []){
+  const others = shuffle(all.filter(x => x.id !== right.id)).sort((a, b) => tried.includes(a.id) - tried.includes(b.id));
+  return shuffle([right, ...others.slice(0, 2)]);
+}
+// Help grows with each miss, so nobody gets stuck: first a hint, then what every
+// choice means, then the answer glows. It is read aloud too.
+const EXPLAIN = 'Look! Now each tenet tells you what it means. Which one fits?';
+const showMe = (w) => `It's ${w.means}! ${w.does} Tap the glowing one.`;
+function helpFor(w, tried){
+  const say = tried.length === 1 ? (bank[w.id] || {}).hint || w.does : tried.length === 2 ? EXPLAIN : showMe(w);
+  return { say, cheer:['Nice try! You can do this.','So close! Keep going.','Let\'s do it together!'][Math.min(tried.length, 3) - 1] };
+}
+const helpHtml = (w, tried) => { if (!tried.length) return ''; const h = helpFor(w, tried); return `<div class="help" role="status"><b>${h.cheer}</b>${esc(h.say)}</div>`; };
+function giveHelp(w, tried){
+  tones([330, 392], .12, .25, .1);
+  speak(helpFor(w, tried).say, () => {}, 'en-US');
+}
+function startGame(key, homework = false){
+  if (key === 'match') return startMatch(homework);
+  game = { key, homework, queue:shuffle(GAMES[key].questions), missed:[], again:false, done:0, total:GAMES[key].questions.length };
   app.className = 'playing';
   $('#nav').hidden = true;
   warmUp(GAMES[key].questions.map(q => q.story || q.word.hangul));
@@ -463,7 +598,8 @@ function startGame(key){
 function ask(){
   const q = game.q = game.queue.shift(), all = GAMES[q.pool].questions;
   game.answered = false;
-  const choices = shuffle([q, ...shuffle(all.filter(x => x.id !== q.id)).slice(0, 2)]);
+  const choices = mix(q, all);
+  game.tried = [];
   const short = q.pool === 'counting';
   app.innerHTML = `
     <div class="bar"><button class="stop" data-do="stop" aria-label="Stop the game">✕</button><div class="track" role="progressbar" aria-label="Question ${game.done + 1} of ${game.total}"><i style="width:${game.done / game.total * 100}%"></i></div><span class="count">${game.done + 1} of ${game.total}</span></div>
@@ -476,10 +612,20 @@ function ask(){
         <button class="listen" data-do="hear-question">🔊 Hear it again</button>
         <button class="link" id="peek" data-do="peek">Can't hear it? Show the word</button>`}
     </div>
-    <div class="choices ${short ? 'short' : ''}">${choices.map(c => `<button class="choice" data-pick="${c.id}" ${q.story ? '' : 'disabled'}>${c.pic ? `<span class="pic">${c.pic}</span>` : ''}<span>${c.answer}</span></button>`).join('')}</div>
+    <div id="help"></div>
+    <div class="choices ${short ? 'short' : ''}">${choicesHtml(q, choices)}</div>
     <div id="after" aria-live="polite"></div>`;
   scrollTo(0, 0);
   if (!q.story) hearQuestion();
+}
+const choicesHtml = (q, choices) => choices.map(c => `<button class="choice ${game.tried.length > 2 && c.id === q.id ? 'glow' : ''}" data-pick="${c.id}" ${q.story ? '' : 'disabled'}>${c.pic ? `<span class="pic">${c.pic}</span>` : ''}<span>${c.answer}${game.tried.length > 1 ? `<small>${c.word.does}</small>` : ''}</span></button>`).join('');
+// Homework: a miss brings a hint and a new mix, and the question stays until it is right.
+function tryAgain(q, id){
+  game.tried.push(id);
+  $('#help').innerHTML = helpHtml(q.word, game.tried);
+  $('.choices').innerHTML = choicesHtml(q, mix(q, GAMES[q.pool].questions, game.tried));
+  $('.choices').scrollIntoView({ block:'end' });
+  giveHelp(q.word, game.tried);
 }
 function showWord(){
   if (!$('#word')) return;
@@ -496,9 +642,10 @@ function hearQuestion(){
 }
 function pick(id){
   if (game.answered) return;
+  const q = game.q, right = id === q.id;
+  if (game.homework && !right) return tryAgain(q, id);
   game.answered = true;
   hush();
-  const q = game.q, right = id === q.id;
   document.querySelectorAll('.choice').forEach(b => {
     b.disabled = true;
     const mark = b.dataset.pick === q.id ? 'right' : b.dataset.pick === id ? 'wrong' : '';
@@ -522,37 +669,39 @@ function nextQuestion(){
   if (game.queue.length) ask(); else endGame();
 }
 /* ======================= TENET MATCH =======================
-   Two rounds of 3 actions and 3 tenets. One action is always picked already,
-   so the only thing left to do is tap its tenet. A wrong tap can be tried again. */
-function startMatch(){
+   Two rounds of 3 actions. One action is always picked already, so the only
+   thing left to do is tap its tenet. Every action has its own mix of 3 tenets,
+   and used ones can come back, so the last one is as hard as the first. A wrong
+   tap brings help and a new mix, until it is right. */
+function startMatch(homework){
   const order = shuffle(matchWords), left = {};
   order.forEach(w => left[w.id] = shuffle(actions[w.id]));
   const pair = (w) => ({ w, ...(left[w.id].length > 1 ? left[w.id].pop() : left[w.id][0]) });
-  const rounds = [order.slice(0, 3).map(pair)];
-  if (order.length > 3) rounds.push([...order.slice(3), ...order.slice(0, 6 - order.length)].map(pair));
-  game = { key:'match', rounds, round:-1, missed:[], done:0, total:rounds.length * 3 };
+  // One tenet comes up twice, so it never helps to cross off the ones already used.
+  const all = shuffle([...order, ...order].slice(0, 6)).map(pair), rounds = [all.slice(0, 3), all.slice(3)];
+  game = { key:'match', homework,  rounds, round:-1, missed:[], done:0, total:rounds.length * 3 };
   app.className = 'playing';
   $('#nav').hidden = true;
   nextRound();
 }
 function nextRound(){
   if (++game.round >= game.rounds.length) return endGame();
-  game.pairs = shuffle(game.rounds[game.round]).map(p => ({ ...p, matched:false }));
-  game.tiles = shuffle(game.pairs.map(p => p.w));
+  game.pairs = game.rounds[game.round].map(p => ({ ...p, matched:false, tried:[] }));
+  game.pairs.forEach(p => p.tiles = mix(p.w, matchWords));
   game.on = 0;
   drawMatch();
   scrollTo(0, 0);
 }
-function drawMatch(message = 'Tap the tenet that fits.', wrongId){
-  const finished = game.pairs.every(p => p.matched);
+function drawMatch(message = 'Tap the tenet that fits.'){
+  const finished = game.pairs.every(p => p.matched), now = game.pairs[game.on], tried = now ? now.tried : [];
   app.innerHTML = `
     <div class="bar"><button class="stop" data-do="stop" aria-label="Stop the game">✕</button><div class="track"><i style="width:${game.done / game.total * 100}%"></i></div><span class="count">${game.done} of ${game.total}</span></div>
     <h2 class="ask match-ask">What tenet is this?</h2>
     <div class="acts">${game.pairs.map((p, i) => `<button class="act ${p.matched ? 'matched' : i === game.on ? 'on' : ''}" data-act="${i}" ${p.matched ? 'disabled' : `aria-pressed="${i === game.on}"`}>
       <span class="pic">${esc(p.pic)}</span><span class="words">${esc(p.text)}${p.matched ? `<b>${p.w.pic} ${p.w.means}</b>` : ''}</span><span class="mark">${p.matched ? '✅' : i === game.on ? '👇' : ''}</span></button>`).join('')}</div>
-    <p class="result" role="status">${message}</p>
-    ${finished ? `<button class="btn main wide" data-do="next-round">Next ➜</button>` : `<div class="tiles">${game.tiles.map(w => { const used = game.pairs.find(p => p.w === w).matched; return `
-      <button class="tile ${used ? 'used' : ''} ${wrongId === w.id ? 'nope' : ''}" data-tile="${w.id}" ${used ? 'disabled' : ''}><span class="pic">${w.pic}</span>${w.means}</button>`; }).join('')}</div>`}`;
+    ${helpHtml(now && now.w, tried) || `<p class="result" role="status">${message}</p>`}
+    ${finished ? `<button class="btn main wide" data-do="next-round">Next ➜</button>` : `<div class="tiles ${tried.length > 1 ? 'explain' : ''}">${now.tiles.map(w => `
+      <button class="tile ${tried.length > 2 && w === now.w ? 'glow' : ''}" data-tile="${w.id}"><span class="pic">${w.pic}</span><span>${w.means}${tried.length > 1 ? `<small>${w.does}</small>` : ''}</span></button>`).join('')}</div>`}`;
 }
 function pickAction(i){
   game.on = i;
@@ -563,9 +712,12 @@ function pickTile(id){
   const p = game.pairs[game.on];
   hush();
   if (p.w.id !== id){
+    p.tried.push(id);
     if (!game.missed.some(q => q.word === p.w)) game.missed.push({ word:p.w });
-    tones([190, 140], .12, .2, .08, 'square');
-    return drawMatch('Good try! Pick another one.', id);
+    p.tiles = mix(p.w, matchWords, p.tried);
+    drawMatch();
+    $('.tiles').scrollIntoView({ block:'nearest' });
+    return giveHelp(p.w, p.tried);
   }
   p.matched = true;
   game.done++;
@@ -575,17 +727,23 @@ function pickTile(id){
   drawMatch(game.on < 0 ? '🎉 You matched them all!' : '🎉 Yes! Now this one.');
 }
 function endGame(){
-  const week = game.key === 'week', { topic } = GAMES[game.key], missed = game.missed, next = week ? '' : TOPIC_KEYS[TOPIC_KEYS.indexOf(topic) + 1];
+  const { homework, missed } = game, next = homework ? '' : TOPIC_KEYS[TOPIC_KEYS.indexOf(GAMES[game.key].topic) + 1];
+  const p = homework && players[playing];
+  if (p){
+    p.week = week.start;
+    savePlayers();
+    confetti();
+  }
   app.innerHTML = `<div class="end">
-    <div class="pic">${missed.length ? '🐯👏' : '🏆🐯'}</div>
-    <h2>${week ? 'Challenge done!' : missed.length ? 'Nice work!' : 'Perfect!'}</h2>
-    ${week ? `<p class="done-week">✅ ${esc(weekLabel)}</p>` : ''}
+    <div class="pic">${missed.length && !p ? '🐯👏' : '🏆🐯'}</div>
+    <h2>${p ? `Homework done, ${esc(p.name)}!` : missed.length ? 'Nice work!' : 'Perfect!'}</h2>
+    ${p ? `<p>You kept going and finished every question. Way to go!</p>${proofHtml(p)}` : `
     <p>${missed.length ? 'Tap a word to practice it:' : 'You got every one right!'}</p>
-    <div class="words-list">${missed.map(q => `<button data-practice="${q.word.id}">${q.word.roman}</button>`).join('')}</div>
-    ${week && gamesFor('tenets').includes('match') ? '<button class="btn main wide" data-bonus="match">Bonus: 🧩 Tenet Match ➜</button>' : ''}
+    <div class="words-list">${missed.map(q => `<button data-practice="${q.word.id}">${q.word.roman}</button>`).join('')}</div>`}
     ${next ? `<button class="btn main wide" data-go="${next}">Next: ${TOPICS[next].pic} ${TOPICS[next].name} ➜</button>` : ''}
+    ${homework ? '<button class="btn main wide" data-go="home">🏠 Home</button>' : ''}
     <button class="btn wide" data-do="replay">🔁 Play again</button>
-    <button class="btn wide" data-go="home">🏠 Home</button></div>`;
+    ${homework ? '' : '<button class="btn wide" data-go="home">🏠 Home</button>'}</div>`;
   $('#nav').hidden = false;
   app.className = '';
   scrollTo(0, 0);
@@ -611,13 +769,21 @@ const ACTIONS = {
   'reset-voice': () => { store.set(RATE_KEY, DEFAULT_RATE); openSettings(); },
   'close-settings': () => $('#settings').close(),
   'read-goal': () => speak(goalText(view.topic), undefined, 'en-US'),
+  homework: () => { nameForm = null; playing = Math.max(0, players.findIndex(p => !isDone(p))); show({ page:'homework' }); },
+  'start-homework': startHomework,
+  'add-player': () => { nameForm = { at:players.length, name:'', batch:0 }; drawHomework(); $('#player-name').focus(); },
+  'edit-player': () => { nameForm = { at:playing, name:players[playing].name, batch:players[playing].batch }; drawHomework(); },
+  'close-form': () => { nameForm = null; drawHomework(); },
+  'remove-player': () => { players.splice(nameForm.at, 1); nameForm = null; playing = 0; savePlayers(); drawHomework(); },
+  'copy-line': copyLine,
+  'read-homework': () => speak(HOMEWORK_GOAL, undefined, 'en-US'),
   learn: () => show({ page:'learn', topic:view.topic, card:0 }),
   play: () => show({ page:'play', topic:view.topic, card:0 }),
   hear: () => { view.heard = true; $('.listen').classList.remove('pulse'); speak(WORDS[view.topic][view.card].hangul); },
   back: () => showCard(view.card - 1, true),
   next: () => view.card === WORDS[view.topic].length - 1 ? ACTIONS.play() : showCard(view.card + 1, true),
-  stop: () => { game = null; show(view.topic ? { page:'play', topic:view.topic, card:0 } : { page:'home' }, true); },
-  replay: () => startGame(game.key),
+  stop: () => { const homework = game.homework; game = null; show(homework ? { page:'homework' } : view.topic ? { page:'play', topic:view.topic, card:0 } : { page:'home' }, true); },
+  replay: () => startGame(game.key, game.homework),
   'hear-question': hearQuestion,
   'read-story': () => speak(game.q.story, undefined, 'en-US'),
   peek: () => { showWord(); openChoices(); },
@@ -629,18 +795,25 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const d = b.dataset;
   if (d.go) show(d.go === 'home' ? { page:'home' } : { page:'learn', topic:d.go, card:0 });
-  else if (d.do) ACTIONS[d.do]();
+  else if (d.do) ACTIONS[d.do](b);
   else if (d.card) showCard(+d.card, true);
   else if (d.practice) {
     const topic = TOPIC_KEYS.find(k => WORDS[k].some(w => w.id === d.practice));
     show({ page:'learn', topic, card:0 }); showCard(WORDS[topic].findIndex(w => w.id === d.practice), true);
   }
+  else if (d.player) { playing = +d.player; drawHomework(); }
+  else if (d.batch) { nameForm.batch = +d.batch; $('#oops').hidden = true; document.querySelectorAll('[data-batch]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   else if (d.say) speak(d.say);
   else if (d.game) startGame(d.game);
-  else if (d.bonus) { show({ page:'play', topic:GAMES[d.bonus].topic, card:0 }); startGame(d.bonus); }
   else if (d.pick) pick(d.pick);
   else if (d.act) pickAction(+d.act);
   else if (d.tile) pickTile(d.tile);
+});
+
+// A phone can keep this page open for days, so pick up the new homework when a
+// kid comes back on another day. Never in the middle of a game.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && pacificToday() !== loadedOn && app.className !== 'playing') location.reload();
 });
 
 try { history.replaceState(view, ''); } catch (e) {}
