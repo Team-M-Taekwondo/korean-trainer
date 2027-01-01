@@ -282,10 +282,14 @@ const wordQuestion = (pool) => (w) => ({ id:w.id, pool, word:w, answer:w.means, 
 const pacificToday = () => new Intl.DateTimeFormat('en-CA', { timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
 const loadedOn = pacificToday();
 const allWeeks = (typeof HOMEWORK_WEEKS !== 'undefined') ? HOMEWORK_WEEKS.slice().sort((a, b) => a.start < b.start ? -1 : 1) : [];
-const week = allWeeks.filter(w => w.start <= loadedOn).pop() || allWeeks[0];
-const monthDay = (daysIn) => { const d = new Date(week.start + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + daysIn); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+const startedWeeks = allWeeks.filter(w => w.start <= loadedOn), thisWeek = startedWeeks.pop() || allWeeks[0], lastWeek = startedWeeks.pop();
+// "index.html#last-week" opens last week's homework, for kids who missed it or lost their code.
+const catchingUp = !!lastWeek && location.hash === '#last-week';
+const week = catchingUp ? lastWeek : thisWeek;
+const monthDay = (w, daysIn) => { const d = new Date(w.start + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + daysIn); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
 // Same format as the Homework Assignments page in Slack: Monday to Thursday.
-const weekDates = week ? week.dates || `${monthDay(0)} to ${monthDay(3)}` : '';
+const datesOf = (w) => w ? w.dates || `${monthDay(w, 0)} to ${monthDay(w, 3)}` : '';
+const weekDates = datesOf(week);
 const bank = week ? week.stories : {};
 const GAMES = {};
 TOPIC_KEYS.forEach(k => GAMES[k] = { topic:k, pic:'👂', name:'Listening game', how:'Hear the word. Tap the match.', questions:WORDS[k].map(wordQuestion(k)) });
@@ -321,11 +325,13 @@ const store = {
    "Liam, Batch 6, 12/28 to 12/31, code KICK-482".
    The code comes from the name, batch and dates, so it changes every week. */
 const PLAYERS_KEY = 'mteam_homework_players_v1', BATCHES = [6, 7, 8];
+const OPEN_KEY = 'mteam_open_homework';
 const CODE_WORDS = ['KICK','BELT','TIGER','FOCUS','BRAVE','POWER','SPIRIT','DOJANG','FORM','TEAM'];
-let players = [], playing = 0; // players: [{ name, batch, week }], week = the last one finished
-try { const saved = JSON.parse(localStorage.getItem(PLAYERS_KEY)); if (Array.isArray(saved)) players = saved.filter(p => p && p.name && BATCHES.includes(p.batch)); } catch (e) {}
+let players = [], playing = 0; // players: [{ name, batch, weeks }], weeks = the ones finished
+try { const saved = JSON.parse(localStorage.getItem(PLAYERS_KEY)); if (Array.isArray(saved)) players = saved.filter(p => p && p.name && BATCHES.includes(p.batch))
+  .map(({ name, batch, week, weeks }) => ({ name, batch, weeks:Array.isArray(weeks) ? weeks : week ? [week] : [] })); } catch (e) {} // older saves had one `week`
 const savePlayers = () => { try { localStorage.setItem(PLAYERS_KEY, JSON.stringify(players)); } catch (e) {} };
-const isDone = (p) => p.week === week.start;
+const isDone = (p) => (p.weeks || []).includes(week.start);
 const plainName = (name) => name.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[^\p{L}]/gu, '');
 function homeworkCode(name, batch, dates){
   let n = 7;
@@ -450,7 +456,7 @@ const homeTags = () => players.length > 1
 function drawHome(){
   app.innerHTML = `${topBar()}
     <div class="hello"><span class="face">🐯</span><div><h2>Annyeong! Hi!</h2></div></div>
-    ${homeworkGame ? `<button class="topic week" data-do="homework"><span class="pic">📝</span><span class="words"><h2>Weekly Homework</h2><p class="dates">${esc(weekDates)}</p>${homeTags()}</span><span class="go">➜</span></button>` : ''}
+    ${homeworkGame ? `<button class="topic week" data-do="homework"><span class="pic">📝</span><span class="words"><h2>${catchingUp ? "Last week's homework" : 'Weekly Homework'}</h2><p class="dates">${esc(weekDates)}</p>${homeTags()}</span><span class="go">➜</span></button>` : ''}
     ${TOPIC_KEYS.map(k => { const t = TOPICS[k]; return `
       <button class="topic" data-go="${k}" data-topic="${k}"><span class="pic">${t.pic}</span><span class="words"><h2>${t.name}</h2><p>${t.goal}</p></span><span class="go">➜</span></button>`; }).join('')}
     <footer>Made for Team-M Taekwondo Color Belts</footer>`;
@@ -469,12 +475,13 @@ function drawHomework(){
   const who = nameForm ? `
       <label for="player-name">What is your first name?</label>
       <input class="name" id="player-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" value="${esc(nameForm.name)}">
+      <p class="small">Same name as a teammate? Add your last initial, like Liam N.</p>
       <p id="batch-label">Which batch are you in?</p>
       <div class="who batches" role="group" aria-labelledby="batch-label">${BATCHES.map(b => `<button data-batch="${b}" aria-pressed="${nameForm.batch === b}">${b}</button>`).join('')}</div>`
     : `<p>Who is playing?</p>
       <div class="who">${players.map((x, i) => `<button data-player="${i}" aria-pressed="${i === playing}">${isDone(x) ? '✅ ' : ''}${esc(x.name)}, Batch ${x.batch}</button>`).join('')}<button data-do="add-player">➕ Add</button></div>`;
   app.innerHTML = `
-    <div class="goal week"><span class="pic">📝</span><div class="words"><h2>Weekly Homework</h2><p class="dates">${esc(weekDates)}</p></div><button class="round-btn" data-do="read-homework" aria-label="Read this to me">🔊</button></div>
+    <div class="goal week"><span class="pic">📝</span><div class="words"><h2>${catchingUp ? "Last week's homework" : 'Weekly Homework'}</h2><p class="dates">${esc(weekDates)}</p></div><button class="round-btn" data-do="read-homework" aria-label="Read this to me">🔊</button></div>
     <div class="card">
       ${who}
       ${done ? `<h2>🎉 Homework done, ${esc(p.name)}!</h2>${proofHtml(p)}`
@@ -486,7 +493,8 @@ function drawHomework(){
       ${nameForm ? `<p class="small">Your name stays on this phone.</p>${players.length ? '<button class="link" data-do="close-form">Go back</button>' : ''}${players[nameForm.at] ? '<button class="link" data-do="remove-player">Remove this name</button>' : ''}`
       : '<button class="link" data-do="edit-player">✏️ Fix my name or batch</button>'}
     </div>
-    <button class="btn wide hw-help" data-go="tenets">🌟 Need help? Learn the 5 tenets</button>`;
+    <button class="btn wide hw-help" data-go="tenets">🌟 Need help? Learn the 5 tenets</button>
+    ${lastWeek ? `<button class="btn wide hw-help" data-do="switch-week">${catchingUp ? `➡️ Go to this week (${esc(datesOf(thisWeek))})` : `⏪ Missed last week? (${esc(datesOf(lastWeek))})`}</button>` : ''}`;
 }
 // Keeps what was typed. Returns false, and says what is missing, if it isn't finished.
 function saveForm(){
@@ -730,7 +738,7 @@ function endGame(){
   const { homework, missed } = game, next = homework ? '' : TOPIC_KEYS[TOPIC_KEYS.indexOf(GAMES[game.key].topic) + 1];
   const p = homework && players[playing];
   if (p){
-    p.week = week.start;
+    if (!isDone(p)) p.weeks = [...(p.weeks || []), week.start].slice(-8);
     savePlayers();
     confetti();
   }
@@ -771,6 +779,7 @@ const ACTIONS = {
   'read-goal': () => speak(goalText(view.topic), undefined, 'en-US'),
   homework: () => { nameForm = null; playing = Math.max(0, players.findIndex(p => !isDone(p))); show({ page:'homework' }); },
   'start-homework': startHomework,
+  'switch-week': () => { try { sessionStorage.setItem(OPEN_KEY, '1'); } catch (e) {} location.hash = catchingUp ? 'this-week' : 'last-week'; location.reload(); },
   'add-player': () => { nameForm = { at:players.length, name:'', batch:0 }; drawHomework(); $('#player-name').focus(); },
   'edit-player': () => { nameForm = { at:playing, name:players[playing].name, batch:players[playing].batch }; drawHomework(); },
   'close-form': () => { nameForm = null; drawHomework(); },
@@ -816,6 +825,7 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && pacificToday() !== loadedOn && app.className !== 'playing') location.reload();
 });
 
+try { if (sessionStorage.getItem(OPEN_KEY)){ sessionStorage.removeItem(OPEN_KEY); view = { page:'homework' }; } } catch (e) {} // just switched weeks
 try { history.replaceState(view, ''); } catch (e) {}
 draw();
 </script>
